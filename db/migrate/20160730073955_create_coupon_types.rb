@@ -1,4 +1,4 @@
-class CreateCouponTypes < ActiveRecord::Migration[6.0]
+class CreateCouponTypes < ActiveRecord::Migration[7.1]
   def change
     create_table :coupon_types do |t|
       t.string :name

@@ -1,9 +1,26 @@
-<aside id="main-menu" class="col-12 col-md-2 col-xxl-1">
-  <h1><%= t(:service_name)%></h1>
-  <nav>
-    <ul class="nav">
-
+<%# 관리자 사이드바. 메뉴 묶음은 AdminResource::GROUPS, 볼 권한이 있는 테이블만 나온다 %>
+<aside id="admin-sidebar" class="col-12 col-md-auto admin-sidebar">
+  <%= link_to admin_path, class: 'admin-brand' do %>
+    <span class="admin-brand-mark"><%= lucide_icon(:layout_dashboard, size: 20) %></span>
+    <span class="admin-brand-text">
+      <strong><%= t(:service_name) %></strong>
+      <small><%= t(:admin_title) %></small>
+    </span>
+  <% end %>
+  <nav aria-label="<%= t(:admin_title) %>">
+    <ul class="admin-nav">
+      <% admin_menu.each do |group, resources| %>
+        <% active = @resource&.group == group.key %>
+        <li>
+          <%= link_to admin_list_path(resources.first), class: "admin-nav-link#{' active' if active}", 'aria-current': (active ? 'page' : nil) do %>
+            <%= lucide_icon(group.icon, size: 20, css: 'admin-nav-icon') %>
+            <span class="admin-nav-label"><%= t(group.key, scope: :admin_groups) %></span>
+            <% if group.key == :point && admin_pending_requests.positive? %>
+              <span class="badge rounded-pill text-bg-danger admin-nav-badge" title="<%= t(:stat_pending_requests) %>"><%= admin_pending_requests > 99 ? '99+' : admin_pending_requests %></span>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
     </ul>
   </nav>
 </aside>
-

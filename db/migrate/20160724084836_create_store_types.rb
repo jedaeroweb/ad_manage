@@ -1,8 +1,8 @@
-class CreateStoreTypes < ActiveRecord::Migration[6.0]
+class CreateStoreTypes < ActiveRecord::Migration[7.1]
   def change
     create_table :store_types do |t|
-      t.string :title, :limit=>60, :null=>false
-      t.boolean :flag, :null=>false, :default=>true      
+      t.string :title, null: false, limit: 60
+      t.boolean :flag, null: false, default: true
       t.timestamps
     end
   end

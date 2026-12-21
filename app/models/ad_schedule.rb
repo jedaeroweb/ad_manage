@@ -8,4 +8,12 @@ class AdSchedule < ActiveRecord::Base
   accepts_nested_attributes_for :ad_target, :allow_destroy => true
   accepts_nested_attributes_for :ad_target_address, :allow_destroy => true
   accepts_nested_attributes_for :ad_target_cid, :allow_destroy => true
+
+  # 지금 집행 중인 일정. weekday0 이 일요일이고, 종료 시간은 그 시각대까지 포함한다
+  scope :running, -> {
+    now = Time.current
+    where(:flag => true, "weekday#{now.wday}" => true)
+      .where('start_time <= :now AND end_time >= :now', :now => now)
+      .where('(start_hour IS NULL OR start_hour <= :hour) AND (end_hour IS NULL OR end_hour >= :hour)', :hour => now.hour)
+  }
 end

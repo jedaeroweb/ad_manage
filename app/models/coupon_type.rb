@@ -1,4 +1,4 @@
 class CouponType < ActiveRecord::Base
   #  attr_accessible :title, :amount, :flag, :name
-  validates_presence_of :title  
+  validates_presence_of :name
 end

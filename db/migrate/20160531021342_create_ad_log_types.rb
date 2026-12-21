@@ -1,7 +1,7 @@
-class CreateAdLogTypes < ActiveRecord::Migration[6.0]
+class CreateAdLogTypes < ActiveRecord::Migration[7.1]
   def change
     create_table :ad_log_types do |t|
-      t.string :title, :null => false, :limit=>60   
+      t.string :title, null: false, limit: 60
       t.timestamps
     end
   end

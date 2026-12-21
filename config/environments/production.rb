@@ -75,6 +75,13 @@ Rails.application.configure do
   # config.active_job.queue_name_prefix = "ad_manage_production"
 
   config.action_mailer.perform_caching = false
+  # 메일 속 링크 주소와 메일 서버. 서버의 .env 에 넣는다
+  config.action_mailer.default_url_options = { host: ENV["APP_HOST"], protocol: "https" }
+  config.action_mailer.smtp_settings = {
+    address: ENV["SMTP_ADDRESS"], port: ENV.fetch("SMTP_PORT", 587).to_i,
+    user_name: ENV["SMTP_USERNAME"], password: ENV["SMTP_PASSWORD"],
+    authentication: (:plain if ENV["SMTP_USERNAME"].present?), enable_starttls_auto: true
+  }.compact
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

@@ -1,11 +1,6 @@
-class ChangeStoreOrderChangeStatusReference < ActiveRecord::Migration[6.0]
-  def up
-    remove_column  :store_orders, :status
-    add_column :store_orders, :store_order_status_id, :integer, :null => false, :default => 1
+class ChangeStoreOrderChangeStatusReference < ActiveRecord::Migration[7.1]
+  def change
+    remove_column :store_orders, :status, :integer, null: false, default: 0
+    add_column :store_orders, :store_order_status_id, :integer, null: false, default: 1
   end
-
-  def down
-    remove_column :store_orders, :store_order_status_id
-    add_column :store_orders, :status, :string, :limit => 60, :null => true
-   end
 end

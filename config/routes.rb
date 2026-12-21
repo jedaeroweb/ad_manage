@@ -7,115 +7,49 @@ Rails.application.routes.draw do
     get 'logout', :to=> 'admins::Sessions#destroy'
   end
 
-  get '/login', :to =>  'admins/sessions#new'
+  # 회원
+  devise_for :users, :skip => [:sessions, :registrations]
+  devise_scope :user do
+    get '/login' => 'users/sessions#new', :as => :new_user_session
+    post '/login' => 'users/sessions#create', :as => :user_session
+    delete '/logout' => 'users/sessions#destroy', :as => :destroy_user_session
+    get '/signup' => 'users/registrations#new', :as => :new_user_registration
+    post '/signup' => 'users/registrations#create', :as => :user_registration
+  end
 
-  resources :notices
-  resources :faqs
-  resources :roulette
+  resources :ads, :only => [:index, :show] do
+    post :reward, :on => :member
+  end
+  get '/roulette' => 'roulette#index', :as => :roulette
+  post '/roulette' => 'roulette#create'
+  resources :store_goods, :only => [:index, :show]
+  resources :store_orders, :only => [:index, :create]
+  resources :cash_requests, :only => [:index, :create]
+  resources :points, :only => :index
+  resource :mypage, :only => [:show, :edit, :update] do
+    patch :password
+    get :withdraw
+    delete :withdraw, :action => :destroy
+  end
+  # 비밀번호 찾기: new/create 로 메일을 보내고, 메일의 링크가 edit/update 를 연다
+  resource :password_reset, :only => [:new, :create, :edit, :update]
+  resource :attendance, :only => [:show, :create]
+  # 공개 게시판은 보기만 한다. 등록·수정·삭제는 관리자 화면에서 한다
+  resources :notices, :only => [:index, :show]
+  resources :faqs, :only => :index
 
   # 관리자
   namespace :admin do
     get '/' => 'home#index'
 
-    resources :ad_types
-    resources :ads do
-      resources :ad_schedules do
-        resources :ad_targets, :ad_target_addresses, :ad_target_cids
-      end
-
-      resources :ad_files
-      resources :ad_users
-
-      get 'ad_id_select',:on=>:collection
-      get 'ad_id_select_search_result',:on=>:collection
-    end
-    resources :ad_log_types
-    resources :ad_logs
-    resources :ad_daily_stats
-    resources :ad_comments
-    resources :ad_file_types
-
-    resources :app_log_types
-    resources :app_logs
-    resources :app_versions
-    resources :app_markets do
-      get 'market_id_select',:on=>:collection
-      get 'market_id_select_search_result',:on=>:collection
-    end
-
-    resources :attendances
-    resources :attendance_events do
-      get 'event_id_select',:on=>:collection
-      get 'event_id_select_search_result',:on=>:collection
-    end
-    resources :attendance_event_prizes
-
-    resources :roulette_settings
-    resources :roulette_bettings
-    resources :roulette_backgrounds
-    resources :roulette_presents
-    resources :roulette_plays
-    resources :roulette_plays_user_address_books
-
-    resources :mobile_prefixes
-    resources :quizzes do
-      resources :quiz_questions do
-        resources :quiz_answers
-      end
-    end
-    resources :quiz_types
-    resources :quiz_logs
-    resources :quizzes_user_address_books
-
-    resources :coupon_types
-
-    resources :address_sections
-    resources :addresses  do
-      get 'address_id_select',:on=>:collection
-      get 'address_id_select_search_result',:on=>:collection
-    end
-    resources :devices
-    resources :carriers
-
-
-    resources :request_settings
-    resources :request_types
-    resources :requests do
-      post 'update_status',:on=>:collection
-    end
-
-    resources :stats
-    resources :sponsors
-    resources :point_types
-    resources :points
-    resources :banks
-
-    resources :notices
-    resources :faqs
-
-    resources :operators
-    resources :users do
-      resources :user_targets, :user_target_addresses, :user_referrals
-      get 'user_id_select',:on=>:collection
-      get 'user_id_select_search_result',:on=>:collection
-    end
-    resources :user_address_books
-    resources :user_login_logs
-    resources :delete_users
-
-    resources :target_types
-    resources :targets
-
-    get '/ad_files/publish', :to=> 'ad_files#publish'
     get '/no_auth', :to=> 'home#no_auth'
+    resources :stats
 
-
-    resources :store_orders
-    resources :store_goods do
-      resources :store_good_pictures
+    # DB 테이블 관리 화면 (목록은 app/models/admin_resource.rb)
+    AdminResource.all.each do |resource|
+      resources resource.key, controller: 'resources', only: resource.actions, defaults: { resource: resource.key } do
+        patch :toggle_enable, on: :member if resource.allow?(:update)
+      end
     end
-    resources :store_order_statuses
-
-    resources :messages
   end
 end

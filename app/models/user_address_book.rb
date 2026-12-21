@@ -3,5 +3,6 @@ class UserAddressBook < ActiveRecord::Base
   validates_presence_of :user_id,:address_id, :name, :mobilephone, :address
 
   belongs_to :user, :autosave => true
-  #belongs_to :address, :foreign_key => :address_id, :autosave => true  
+  # address 는 상세 주소 문자열 컬럼이라 관계 이름을 다르게 둔다
+  belongs_to :region, :class_name => 'Address', :foreign_key => :address_id, :optional => true
 end

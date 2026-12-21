@@ -1,25 +1,31 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" data-bs-theme="auto">
+<html lang="<%= I18n.locale %>">
 <head>
-	<meta charset="utf-8">
-	<title><%=t(:service_name)%></title>
-	<meta name="description" content="<%=t(:service_name)%>">
-	<meta name="author" content="Sleeping-Lion">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
-	<%= stylesheet_link_tag "front/application", :media => "all", "data-turbolinks-track" => true %>
-	<%= favicon_link_tag 'favicon.ico' %>
-	<%= csrf_meta_tags %>
-	<%= csp_meta_tag -%>
+  <meta charset="utf-8">
+  <title><%= [content_for(:title), t(:service_name)].compact_blank.join(' - ') %></title>
+  <meta name="description" content="<%= t('front.meta_description', name: t(:service_name)) %>">
+  <meta name="author" content="Sleeping-Lion">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= stylesheet_link_tag "front/application", media: "all" %>
+  <%= favicon_link_tag 'favicon.ico' %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 </head>
 <body>
-<div id="mom">
-	<div id="main">
-		<div class="sub_main">
-			<%= yield %>
-		</div>
-	</div>
-</div>
-<div class="modal fade" id="myModal" tabindex="-1" role="dialog"></div>
+<%= render 'layouts/header' %>
+<main id="main" class="container">
+  <% if notice || alert %>
+    <div class="alert alert-<%= alert ? 'danger' : 'success' %>" role="alert"><%= alert || notice %></div>
+  <% end %>
+  <%= yield %>
+</main>
+<%= render 'layouts/footer' %>
+<nav class="tab-bar" aria-label="<%= t('front.menu.bottom') %>">
+  <%= link_to root_path, class: ('active' if controller_name == 'home') do %><%= lucide_icon(:home, size: 22) %><span><%= t('front.menu.home') %></span><% end %>
+  <% front_menu.each do |label, path, icon, controllers| %>
+    <%= link_to path, class: ('active' if controllers.include?(controller_name)) do %><%= lucide_icon(icon, size: 22) %><span><%= label %></span><% end %>
+  <% end %>
+</nav>
 <%= javascript_importmap_tags %>
 </body>
 </html>

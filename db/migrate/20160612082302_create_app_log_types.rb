@@ -1,4 +1,4 @@
-class CreateAppLogTypes < ActiveRecord::Migration[6.0]
+class CreateAppLogTypes < ActiveRecord::Migration[7.1]
   def change
     create_table :app_log_types do |t|
       t.string :title

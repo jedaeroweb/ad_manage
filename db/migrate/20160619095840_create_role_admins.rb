@@ -1,4 +1,4 @@
-class CreateRoleAdmins < ActiveRecord::Migration[6.0]
+class CreateRoleAdmins < ActiveRecord::Migration[7.1]
   def change
     create_table :role_admins do |t|
       t.references :role, null: false

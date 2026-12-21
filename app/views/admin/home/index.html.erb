@@ -1,4 +1,77 @@
-<div class="row">
-	<div class="box">
-	</div>
-</div>
+<%# 관리자 홈: 요약 타일 + 최근 내역. 권한이 없는 항목은 나오지 않는다 %>
+<section id="admin-home" class="admin-dashboard">
+  <div class="dashboard-section-head"><h2><%= t(:admin_dashboard) %></h2></div>
+
+  <div class="row g-3 mb-4">
+    <% if @request_stats %>
+      <div class="col-6 col-xl-3">
+        <%= link_to admin_requests_path, class: "stat-tile stat-tile-link#{' stat-tile-warning' if @request_stats[:pending].positive?}" do %>
+          <span class="stat-label"><%= t(:stat_pending_requests) %></span>
+          <strong class="stat-value"><%= number_with_delimiter(@request_stats[:pending]) %></strong>
+          <span class="stat-sub"><%= t(:stat_amount, amount: number_with_delimiter(@request_stats[:pending_amount])) %></span>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @user_stats %>
+      <div class="col-6 col-xl-3">
+        <%= link_to admin_users_path, class: 'stat-tile stat-tile-link' do %>
+          <span class="stat-label"><%= t(:total_user_count) %></span>
+          <strong class="stat-value"><%= number_with_delimiter(@user_stats[:total]) %></strong>
+          <span class="stat-sub"><%= t(:stat_new_users, today: number_with_delimiter(@user_stats[:today]), month: number_with_delimiter(@user_stats[:month])) %></span>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @ad_stats %>
+      <div class="col-6 col-xl-3">
+        <%= link_to admin_ads_path, class: 'stat-tile stat-tile-link' do %>
+          <span class="stat-label"><%= t(:stat_active_ads) %></span>
+          <strong class="stat-value"><%= number_with_delimiter(@ad_stats[:active]) %></strong>
+          <span class="stat-sub"><%= t(:stat_total, count: number_with_delimiter(@ad_stats[:total])) %></span>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @order_stats %>
+      <div class="col-6 col-xl-3">
+        <%= link_to admin_store_orders_path, class: 'stat-tile stat-tile-link' do %>
+          <span class="stat-label"><%= t(:stat_month_orders) %></span>
+          <strong class="stat-value"><%= number_with_delimiter(@order_stats[:month]) %></strong>
+          <span class="stat-sub"><%= t(:stat_waiting_orders, count: number_with_delimiter(@order_stats[:waiting])) %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="row g-4">
+    <% if @recent_requests %>
+      <%= render layout: 'recent', locals: { title: t(:recent_requests), path: admin_requests_path, records: @recent_requests } do |request| %>
+        <span class="dashboard-row-main">
+          <%= link_to admin_reference_label(request.user), admin_request_path(request) if request.user %>
+          <%= link_to "##{request.id}", admin_request_path(request) unless request.user %>
+          <small class="text-body-secondary"><%= request.created_at.to_date %></small>
+        </span>
+        <span class="dashboard-row-side">
+          <span class="dashboard-amount"><%= number_with_delimiter(request.amount) %></span>
+          <span class="badge rounded-pill text-bg-secondary"><%= request.request_type&.title %></span>
+        </span>
+      <% end %>
+    <% end %>
+    <% if @recent_orders %>
+      <%= render layout: 'recent', locals: { title: t(:recent_orders), path: admin_store_orders_path, records: @recent_orders } do |order| %>
+        <span class="dashboard-row-main">
+          <%= link_to order.store_good&.title || "##{order.id}", admin_store_order_path(order) %>
+          <small class="text-body-secondary"><%= admin_reference_label(order.user) if order.user %> · <%= order.created_at.to_date %></small>
+        </span>
+        <span class="dashboard-row-side"><span class="badge rounded-pill text-bg-secondary"><%= order.store_order_status&.title %></span></span>
+      <% end %>
+    <% end %>
+    <% if @recent_users %>
+      <%= render layout: 'recent', locals: { title: t(:recent_users), path: admin_users_path, records: @recent_users } do |user| %>
+        <span class="dashboard-row-main">
+          <%= link_to user.username, admin_user_path(user) %>
+          <small class="text-body-secondary"><%= user.nickname %></small>
+        </span>
+        <span class="dashboard-row-side"><small class="text-body-secondary"><%= user.created_at.to_date %></small></span>
+      <% end %>
+    <% end %>
+  </div>
+</section>

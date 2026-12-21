@@ -76,4 +76,54 @@
                 })
             })
     })
+
+    // 관리자 푸터의 테마 버튼. Turbo 이동 때 중복되지 않게 document 한 곳에서만 처리한다
+    document.addEventListener('click', event => {
+        if (!event.target.closest('[data-theme-toggle]')) {
+            return
+        }
+
+        const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'
+        setStoredTheme(next)
+        setTheme(next)
+    })
+    document.addEventListener('turbo:load', () => setTheme(getPreferredTheme()))
+
+    // 관리자 목록의 사용 여부 스위치. 바꾸는 즉시 저장하고, 실패하면 원래대로 돌린다
+    document.addEventListener('change', async event => {
+        const input = event.target.closest('[data-enable-toggle]')
+        if (!input) {
+            return
+        }
+
+        const enable = input.checked
+        const label = document.querySelector(`label[for="${input.id}"]`)
+        const render = value => {
+            input.checked = value
+            label.textContent = value ? input.dataset.shown : input.dataset.hidden
+        }
+
+        input.disabled = true
+        try {
+            const response = await fetch(input.dataset.enableToggle, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content
+                },
+                body: JSON.stringify({ enable })
+            })
+            const data = await response.json().catch(() => ({}))
+            if (!response.ok) {
+                throw new Error(data.errors?.join(', ') || input.dataset.error)
+            }
+            render(data.enable)
+        } catch (error) {
+            render(!enable)
+            alert(error.message)
+        } finally {
+            input.disabled = false
+        }
+    })
 })()

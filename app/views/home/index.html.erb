@@ -1,6 +1,35 @@
+<% if user_signed_in? %>
+  <h1 class="visually-hidden"><%= t(:service_name) %></h1>
+<% else %>
+  <section class="balance">
+    <div>
+      <h1><%= t('front.home.title') %></h1>
+      <p><%= t('front.home.description') %></p>
+    </div>
+    <div class="balance-links">
+      <%= link_to t('front.signup'), new_user_registration_path, class: 'btn btn-light' %>
+      <%= link_to t(:login), new_user_session_path, class: 'btn btn-outline-light' %>
+    </div>
+  </section>
+<% end %>
+
 <section>
-	<article>
-		<h3>awegweg</h3>
-		<p>awegweg</p>
-	</article>
+  <div class="section-head"><h2><%= t('front.home.live_ads') %></h2><%= link_to t(:view_all), ads_path %></div>
+  <%= render 'ads/list', ads: @ads, viewed_ids: [] %>
+</section>
+
+<%= link_to roulette_path, class: 'roulette-banner' do %>
+  <span class="roulette-banner-wheel"><%= roulette_wheel([nil] * 8) %></span>
+  <span><strong><%= t('front.roulette.title') %></strong><small><%= t('front.home.per_spin', point: point_text(RoulettePlay.cost)) %></small></span>
+  <span class="btn btn-primary"><%= t('front.home.go_roulette') %></span>
+<% end %>
+
+<section>
+  <div class="section-head"><h2><%= t('front.store.title') %></h2><%= link_to t(:view_all), store_goods_path %></div>
+  <%= render 'store_goods/list', goods: @goods %>
+</section>
+
+<section>
+  <div class="section-head"><h2><%= t('front.menu.notices') %></h2><%= link_to t(:view_all), notices_path %></div>
+  <%= render 'notices/list', notices: @notices %>
 </section>

@@ -1,4 +1,4 @@
-class CreateAppLogs < ActiveRecord::Migration[6.0]
+class CreateAppLogs < ActiveRecord::Migration[7.1]
   def change
     create_table :app_logs do |t|
       t.references :app_log_type

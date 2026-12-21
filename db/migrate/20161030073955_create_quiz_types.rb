@@ -1,8 +1,8 @@
-class CreateQuizTypes < ActiveRecord::Migration[6.0]
+class CreateQuizTypes < ActiveRecord::Migration[7.1]
   def change
     create_table :quiz_types do |t|
-      t.string :title, :null=>true, :limit=>100
-      t.boolean :flag, :null=>false, :default=>true
+      t.string :title, limit: 100
+      t.boolean :flag, null: false, default: true
       t.timestamps
     end
   end

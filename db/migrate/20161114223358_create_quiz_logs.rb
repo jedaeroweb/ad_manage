@@ -1,10 +1,10 @@
-class CreateQuizLogs < ActiveRecord::Migration[6.0]
+class CreateQuizLogs < ActiveRecord::Migration[7.1]
   def change
     create_table :quiz_logs do |t|
       t.references :quizzes
       t.references :quiz_answers
       t.references :users
-      t.integer :winner_flag, :null => false, :default => 0
+      t.integer :winner_flag, null: false, default: 0
       t.timestamps
     end
   end

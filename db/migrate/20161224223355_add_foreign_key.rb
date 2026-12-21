@@ -1,4 +1,4 @@
-class AddForeignKey< ActiveRecord::Migration[6.0]
+class AddForeignKey < ActiveRecord::Migration[7.1]
   def change
 =begin     
           # 광고
@@ -65,6 +65,6 @@ class AddForeignKey< ActiveRecord::Migration[6.0]
     
     ActiveRecord::Base.connection.execute "ALTER TABLE `roulette_plays_roulette_presents` ADD FOREIGN KEY ( `roulette_play_id` ) REFERENCES `roulette_plays` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;"    
     ActiveRecord::Base.connection.execute "ALTER TABLE `roulette_plays_roulette_presents` ADD FOREIGN KEY ( `roulette_present_id` ) REFERENCES `roulette_presents` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;"
-=end                    
+=end
   end
-end 
+end

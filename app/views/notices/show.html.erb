@@ -1,29 +1,8 @@
-<% if notice %>
-<%= render :partial => 'layouts/notice',:locals=>{:notice=>notice} %>
-<% end %>
-<div class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%= @notice.title %>
-	</p>
-	<p>
-		<b><%=t(:label_content) %></b>
-		<%=simple_format @notice.notice_content.content %>
-	</p>
-	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@notice.flag) %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @notice.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @notice.created_at %>
-  </p>
-</div>
-<% if can? :update, Notice %>		
-<%= link_to t(:link_edit), edit_notice_path(@notice) %> |
-<% end %>
-<%= link_to t(:link_list), notices_path(list_param(params)) %>
+<% content_for :title, @notice.title %>
+<article class="panel">
+  <h1 class="page-title"><%= @notice.title %></h1>
+  <p class="hint"><%= l @notice.created_at.to_date, format: '%Y.%m.%d' %></p>
+  <% content = @notice.notice_content %>
+  <%= content&.html ? sanitize(content.content) : simple_format(h(content&.content)) %>
+</article>
+<%= link_to t(:link_list), notices_path, class: 'btn btn-outline-secondary' %>
