@@ -1,14 +1,7 @@
-<% if adsense? %>
-  <div id="sl_ad" class="container" data-controller="adsense">
-    <template data-adsense-target="template">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="<%= AdsenseHelper::ADSENSE_CLIENT %>"
-           data-ad-slot="<%= AdsenseHelper::ADSENSE_SLOT %>"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-    </template>
+<% if coupang_ad? %>
+  <div id="sl_ad" class="container">
+    <%= tag.div data: { controller: 'coupang-ad', coupang_ad_options_value: CoupangAdHelper::COUPANG_AD_OPTIONS } %>
   </div>
-<% elsif adsense_placeholder? %>
-  <div id="sl_ad" class="container"><div class="ad-placeholder">AdSense</div></div>
+<% elsif coupang_ad_placeholder? %>
+  <div id="sl_ad" class="container"><div class="ad-placeholder">쿠팡 광고</div></div>
 <% end %>
