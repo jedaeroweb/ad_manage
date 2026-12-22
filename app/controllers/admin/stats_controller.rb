@@ -213,20 +213,24 @@ class Admin::StatsController < Admin::AdminController
   end
   
   def user
-    if(params[:period]=='month')
-      select='month(created_at) as period,(select count(*) FROM `users` where mobile_num is not null AND month(created_at)=period) AS count_auth,(select count(*) FROM `users` where mobile_num is null AND month(created_at)=period) AS count_no_auth'
-      group='month(created_at)'
-    else
-      if(params[:period]=='week')
-        select='week(created_at) as period,(select count(*) FROM `users` where mobile_num is not null AND week(created_at)=period) AS count_auth,(select count(*) FROM `users` where mobile_num is null AND week(created_at)=period) AS count_no_auth'
-        group='week(created_at)'
-      else
-        select='date(created_at) as period,(select count(*) FROM `users` where mobile_num is not null AND date(created_at)=period) AS count_auth,(select count(*) FROM `users` where mobile_num is null AND date(created_at)=period) AS count_no_auth'
-        group='date(created_at)'
-      end
+    period = period_sql('users.created_at')
+    select = "#{period} AS period, " \
+             'SUM(CASE WHEN users.mobile_num IS NOT NULL THEN 1 ELSE 0 END) AS count_auth, ' \
+             'SUM(CASE WHEN users.mobile_num IS NULL THEN 1 ELSE 0 END) AS count_no_auth'
+
+    @stats = User.select(select).group(Arel.sql(period)).order(Arel.sql('MAX(users.id) DESC'))
+                 .where(:created_at => (change_date(params[:start_date],false))..(change_date(params[:end_date])))
+                 .page(params[:page]).per(params[:per_page])
+  end
+
+  # 기간(일·주·월)으로 묶는 SQL. SQLite 에는 MySQL 의 month(), week() 가 없다
+  def period_sql(column)
+    sqlite = User.connection.adapter_name == 'SQLite'
+    case params[:period]
+    when 'month' then sqlite ? "CAST(strftime('%m', #{column}) AS INTEGER)" : "month(#{column})"
+    when 'week' then sqlite ? "CAST(strftime('%U', #{column}) AS INTEGER)" : "week(#{column})"
+    else "date(#{column})"
     end
-    
-    @stats = User.select(select).group(group).order('id desc').where(:created_at => (change_date(params[:start_date],false))..(change_date(params[:end_date]))).page(params[:page]).per(params[:per_page])    
   end
   
   def receive(ad_type_id=2)
