@@ -109,6 +109,20 @@ bin/rails server
 
 > ⚠️ **Change the administrator password before going live.** `db:seed` creates the administrator account in production too. Sample members and ads are created only outside production.
 
+### Demo mode
+
+Set `DEMO=true` to pre-fill the member and admin login forms, so visitors only need to press the login button.
+
+In production, set it in `.env` (copy [`.env.example`](.env.example)). The `.env` file is loaded only in production, so in development pass the variable directly:
+
+```bash
+DEMO=true bin/rails server
+```
+
+The sample accounts are used by default. Set `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN` and `DEMO_ADMIN_PASSWORD` to use others. Restart the server after changing them. `db:seed` does not create the sample member in production, so create one there first.
+
+> ⚠️ Demo mode shows the passwords to every visitor. Do not enable it on a site with real member data.
+
 ## Running Tests
 
 ```bash
@@ -117,10 +131,11 @@ bin/rails test
 
 ## Configuration
 
-Production settings are read from environment variables, which can be kept in a `.env` file.
+Production settings are read from environment variables, which can be kept in a `.env` file (see [`.env.example`](.env.example)).
 
 | Variable | Purpose |
 | --- | --- |
+| `DEMO` | `true` pre-fills the login forms ([demo mode](#demo-mode)) |
 | `RAILS_MASTER_KEY` | Decrypts Rails credentials (or use `config/master.key`) |
 | `APP_HOST` | Host name used in email links |
 | `DOMAIN_NAME` | Session cookie domain |
