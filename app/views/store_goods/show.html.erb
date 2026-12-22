@@ -1,3 +1,4 @@
+<% seo description: @good.description_short.presence || @good.description, image: good_image(@good) %>
 <% content_for :title, @good.title %>
 <article class="detail">
   <div class="detail-image"><% if (url = good_image(@good)) %><%= image_tag url, alt: @good.title %><% else %><%= lucide_icon(:package, size: 64) %><% end %></div>

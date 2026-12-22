@@ -81,6 +81,14 @@ zh-CN:
         amount: 金额
   front:
     meta_description: "%{name}：看广告，赚积分"
+    seo:
+      home: "看广告赚积分，积分可用于玩转盘、购买商品或提现的奖励广告平台。"
+      ads: "查看现在可以观看的广告并领取积分。每个广告可领取一次积分。"
+      roulette: "用积分玩转盘，赢取更多积分和奖品。"
+      store_goods: "浏览可以用看广告赚到的积分购买的商品。"
+      attendances: "每天签到，领取连续签到奖品。"
+      notices: "查看最新的服务消息和活动公告。"
+      faqs: "关于赚取积分、提现、签到和转盘的常见问题解答。"
     language_select: 选择语言
     menu:
       home: 首页

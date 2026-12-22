@@ -4,6 +4,11 @@ Rails.application.routes.draw do
   # 로드밸런서·모니터링용 상태 확인
   get 'up' => 'rails/health#show', :as => :rails_health_check
 
+  # 검색엔진용
+  get '/robots.txt' => 'sitemaps#robots', :format => false
+  get '/ads.txt' => 'sitemaps#ads', :format => false
+  get '/sitemap.xml' => 'sitemaps#show', :format => false, :as => :sitemap
+
   # 관리자 로그인과 본인 정보 수정
   get '/admins/login' => 'admins/sessions#new', :as => :new_admin_session
   post '/admins/login' => 'admins/sessions#create', :as => :admin_session

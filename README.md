@@ -136,6 +136,7 @@ Production settings are read from environment variables, which can be kept in a 
 | Variable | Purpose |
 | --- | --- |
 | `DEMO` | `true` pre-fills the login forms ([demo mode](#demo-mode)) |
+| `ADSENSE_CLIENT`, `ADSENSE_SLOT` | Google AdSense publisher ID (`ca-pub-...`) and ad unit ID. When both are set, an ad is shown below the member site header and `/ads.txt` is served |
 | `RAILS_MASTER_KEY` | Decrypts Rails credentials (or use `config/master.key`) |
 | `APP_HOST` | Host name used in email links |
 | `DOMAIN_NAME` | Session cookie domain |

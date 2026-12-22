@@ -1,3 +1,4 @@
+<% seo description: @ad.description, image: ad_image(@ad) %>
 <% content_for :title, @ad.title %>
 <article class="detail">
   <div class="detail-image"><% if (url = ad_image(@ad)) %><%= image_tag url, alt: @ad.title %><% else %><%= lucide_icon(:megaphone, size: 64) %><% end %></div>

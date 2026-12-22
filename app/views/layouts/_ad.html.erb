@@ -1,3 +1,14 @@
-<div id="sl_ad">
-
-</div>
+<% if adsense? %>
+  <div id="sl_ad" class="container" data-controller="adsense">
+    <template data-adsense-target="template">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="<%= adsense_client %>"
+           data-ad-slot="<%= adsense_slot %>"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </template>
+  </div>
+<% elsif adsense_placeholder? %>
+  <div id="sl_ad" class="container"><div class="ad-placeholder">AdSense</div></div>
+<% end %>

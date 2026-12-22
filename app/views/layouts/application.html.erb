@@ -2,17 +2,20 @@
 <html lang="<%= I18n.locale %>" data-controller="theme" data-action="turbo:load@document->theme#apply">
 <head>
   <meta charset="utf-8">
-  <title><%= [content_for(:title), t(:service_name)].compact_blank.join(' - ') %></title>
-  <meta name="description" content="<%= t('front.meta_description', name: t(:service_name)) %>">
+  <%= render 'layouts/seo' %>
   <meta name="author" content="Sleeping-Lion">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <%= stylesheet_link_tag "front/application", media: "all" %>
-  <%= favicon_link_tag 'favicon.ico' %>
+  <%= render 'layouts/icons' %>
+  <% if adsense? %>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= adsense_client %>" crossorigin="anonymous"></script>
+  <% end %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 </head>
 <body>
 <%= render 'layouts/header' %>
+<%= render 'layouts/ad' %>
 <main id="main" class="container">
   <% if notice || alert %>
     <div class="alert alert-<%= alert ? 'danger' : 'success' %>" role="alert"><%= alert || notice %></div>

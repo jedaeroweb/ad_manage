@@ -81,6 +81,14 @@ en:
         amount: Amount
   front:
     meta_description: "%{name}: watch ads and earn points"
+    seo:
+      home: "A rewarded ads service where you watch ads to earn points, then spin the roulette, buy items or cash out."
+      ads: "See the ads you can watch now and earn points. Each ad gives points once."
+      roulette: "Spin the roulette with your points for a chance to win more points and prizes."
+      store_goods: "Browse items you can buy with the points you earn from watching ads."
+      attendances: "Check in every day and get prizes for your streak."
+      notices: "Read the latest service news and event announcements."
+      faqs: "Answers to common questions about earning points, cashing out, daily check-in and the roulette."
     language_select: Select language
     menu:
       home: Home
