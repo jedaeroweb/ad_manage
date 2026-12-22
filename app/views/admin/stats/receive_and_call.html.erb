@@ -33,7 +33,7 @@
 		type: 'column',
 		data: [<% @stats.reverse.each_with_index do |stat,index2| %>
 			<% stat.attributes.each do |value| %>
-			<% if value[0]==ad_log_type.title.to_s+'_count' %>
+			<% if value[0]=="ad_log_type_#{ad_log_type.id}_count" %>
 			<% if value[1].nil? %>
 			0
 			<% else %>
@@ -80,7 +80,7 @@
 			<% unless @ad_log_types.empty? %>
 			<% @ad_log_types.each_with_index do |ad_log_type,index| %>
 			<% stat.attributes.each do |value| %>
-			<% if value[0]==ad_log_type.title.to_s+'_count' %>
+			<% if value[0]=="ad_log_type_#{ad_log_type.id}_count" %>
 			<td><% if value[1].nil? %>0<% else %><%=value[1] %><% end %></td>
 			<% end %>
 			<% end %>
@@ -98,7 +98,7 @@
 <div class="row-fluid">
 	<div class="pull-left">
 		<% unless @stats.empty? %>
-		<%=link_to admin_stats_path(:format=>"xls",:params=>params), :class=>"btn btn-default" do %>
+		<%=link_to admin_stats_path(:format=>"xls",:params=>stats_search_params), :class=>"btn btn-default" do %>
 		<i class="glyphicon glyphicon-file"></i> <%=t(:link_download_excel) %>
 		<% end %>
 		<% end %>

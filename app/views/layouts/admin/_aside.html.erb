@@ -21,6 +21,15 @@
           <% end %>
         </li>
       <% end %>
+      <% if can?(:read, Stat) %>
+        <% active = controller_path == 'admin/stats' %>
+        <li>
+          <%= link_to admin_stats_path(type: 'user'), class: "admin-nav-link#{' active' if active}", 'aria-current': (active ? 'page' : nil) do %>
+            <%= lucide_icon(:chart, size: 20, css: 'admin-nav-icon') %>
+            <span class="admin-nav-label"><%= t(:menu_stats) %></span>
+          <% end %>
+        </li>
+      <% end %>
     </ul>
   </nav>
 </aside>

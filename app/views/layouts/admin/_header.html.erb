@@ -11,6 +11,15 @@
             <% end %>
           </ul>
         </nav>
+      <% elsif controller_path == 'admin/stats' %>
+        <nav class="sub-nav">
+          <ul class="nav nav-pills">
+            <% stats_menu.each do |type, title| %>
+              <% active = action_name == 'index' && type == (params[:type].presence || 'user') %>
+              <li class="nav-item"><%= link_to title, admin_stats_path(type: type), class: "nav-link#{' active' if active}", 'aria-current': (active ? 'page' : nil) %></li>
+            <% end %>
+          </ul>
+        </nav>
       <% end %>
     </div>
     <div id="top-menu" class="admin-user-menu">

@@ -1,0 +1,43 @@
+<h3><%= @controller_name %> · <%= @ad.title %></h3>
+<%= form_tag admin_stat_path(@ad), method: :get, class: 'row g-2 align-items-end mb-3' do %>
+  <div class="col-auto">
+    <%= label_tag :period, t(:label_period), class: 'form-label' %>
+    <%= select_tag :period, options_for_select([[t(:period_daily), 'day'], [t(:period_weekly), 'week'], [t(:period_monthly), 'month']], params[:period]), class: 'form-select' %>
+  </div>
+  <div class="col-auto">
+    <%= label_tag :start_date, t(:label_period_search), class: 'form-label' %>
+    <%= date_field_tag :start_date, @start_date, class: 'form-control' %>
+  </div>
+  <div class="col-auto">
+    <%= date_field_tag :end_date, @end_date, class: 'form-control', 'aria-label': t(:end_date) %>
+  </div>
+  <div class="col-auto"><%= submit_tag t(:search), name: nil, class: 'btn btn-secondary' %></div>
+<% end %>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th><%= t(:label_period) %></th>
+        <% @ad_log_types.each do |type| %>
+          <th><%= type.title %></th>
+        <% end %>
+        <th><%= t(:label_point_sum) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @stats.each do |stat| %>
+        <tr>
+          <td><%= stat.period %><%= period_format(params[:period]) %></td>
+          <% @ad_log_types.each do |type| %>
+            <td><%= number_with_delimiter(stat["ad_log_type_#{type.id}_count"]) %></td>
+          <% end %>
+          <td><%= number_with_delimiter(stat.point_total.to_i) %></td>
+        </tr>
+      <% end %>
+      <% if @stats.empty? %>
+        <tr><td colspan="<%= @ad_log_types.size + 2 %>"><%= t(:no_data) %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<%= paginate @stats %>

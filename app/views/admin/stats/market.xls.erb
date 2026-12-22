@@ -24,17 +24,7 @@
 				<Cell><Data ss:Type="String"><%=stat.period %><%=period_format(params[:period])%></Data></Cell>
 			<% unless @markets.empty? %>
 			<% @markets.each_with_index do |market,index| %>
-			<% stat.attributes.each do |value| %>
-			<% if market.title.nil? %>
-			<% if value[0]=='null_count' %>
-			<Cell><Data ss:Type="String"><%=value[1] %></Data></Cell>
-			<% end %>
-			<% else %>
-			<% if value[0]==market.title.to_s+'_count' %>
-			<Cell><Data ss:Type="String"><%=value[1] %></Data></Cell>
-			<% end %>
-			<% end %>
-			<% end %>
+			<Cell><Data ss:Type="String"><%=stat["market_#{index}_count"] %></Data></Cell>
 			<% end %>
 			<% end %>
 			</Row>

@@ -44,6 +44,7 @@
   <div class="d-flex justify-content-between">
     <%= link_to t(:link_list), admin_list_path(@resource), class: 'btn btn-secondary' %>
     <div class="d-flex gap-2">
+      <%= link_to t(:stats_ad_detail), admin_stat_path(@record), class: 'btn btn-secondary' if @record.is_a?(Ad) && can?(:read, Stat) %>
       <%= link_to t(:link_edit), admin_edit_path(@resource, @record), class: 'btn btn-secondary' if admin_can?(:update, @resource) %>
       <%= link_to t(:link_delete), admin_record_path(@record, @resource), method: :delete, data: { confirm: t(:delete_cascade_confirm) }, class: 'btn btn-danger' if admin_can?(:delete, @resource) %>
     </div>
