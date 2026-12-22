@@ -17,9 +17,6 @@ class SitemapsController < ApplicationController
 
   # 이 사이트에 광고를 팔 수 있는 애드센스 계정. 마지막 값은 구글의 공통 인증 번호다
   def ads
-    client = helpers.adsense_client
-    return head(:not_found) unless client
-
-    render plain: "google.com, #{client.delete_prefix('ca-')}, DIRECT, f08c47fec0942fa0\n"
+    render plain: "google.com, #{AdsenseHelper::ADSENSE_CLIENT.delete_prefix('ca-')}, DIRECT, f08c47fec0942fa0\n"
   end
 end
