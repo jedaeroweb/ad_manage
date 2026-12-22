@@ -1,0 +1,194 @@
+# 회원 화면 문구 (한국어). ko_user / en_user / zh-CN_user / ja_user 는 같은 키를 함께 고친다
+ko:
+  point_not_enough: 포인트가 부족합니다
+  ad_already_viewed: 이미 포인트를 받은 광고입니다
+  ad_closed: 포인트 지급이 끝난 광고입니다
+  ad_rewarded: "%{amount}포인트를 받았습니다"
+  good_sold_out: 품절되었거나 판매가 끝난 상품입니다
+  order_placed: 주문이 접수되었습니다
+  cash_requested: 현금전환을 신청했습니다
+  attendance_checked: 출석했습니다. %{count}일 연속 출석 중입니다
+  attendance_already: 오늘은 이미 출석했습니다
+  attendance_closed: 진행 중인 출석 이벤트가 없습니다
+  profile_updated: 내 정보를 수정했습니다
+  password_updated: 비밀번호를 바꿨습니다
+  reset_mail_sent: 가입된 이메일이면 재설정 링크를 보냈습니다. 메일이 안 보이면 스팸함도 확인해 주세요
+  reset_expired: 링크가 만료되었거나 이미 사용되었습니다. 다시 요청해 주세요
+  reset_done: 비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주세요
+  withdraw_blocked: 처리 중인 현금전환 신청이 있어 탈퇴할 수 없습니다. 처리가 끝난 뒤 다시 시도해 주세요
+  withdraw_wrong_password: 비밀번호가 맞지 않습니다
+  rejoined_without_point: 다시 오신 것을 환영합니다. 탈퇴 후 재가입에는 가입 포인트가 지급되지 않습니다
+  withdraw_done: 탈퇴했습니다. 이용해 주셔서 감사합니다
+  auth:
+    unauthenticated: 먼저 로그인해 주세요
+    invalid: 아이디나 비밀번호가 맞지 않습니다
+    disabled: 사용이 중지된 계정입니다. 관리자에게 문의하세요
+    signed_up: 회원가입이 완료되었습니다
+    rate_limited: 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              no_at_sign: 항목에는 @ 를 쓸 수 없습니다
+            current_password:
+              invalid: 입력이 맞지 않습니다
+    attributes:
+      user:
+        username: 아이디
+        nickname: 별명
+        email: 이메일
+        mobile_num: 휴대폰 번호
+        password: 비밀번호
+        current_password: 현재 비밀번호
+        password_confirmation: 비밀번호 확인
+      request:
+        request_setting: 금액
+        bank: 은행
+  front:
+    meta_description: 광고를 보고 포인트를 모으는 %{name}
+    language_select: 언어 선택
+    menu:
+      home: 홈
+      ads: 광고
+      roulette: 룰렛
+      store: 상점
+      attendance: 출석
+      cash: 현금전환
+      mypage: 마이페이지
+      points: 포인트 내역
+      orders: 주문 내역
+      notices: 공지사항
+      faqs: 자주 묻는 질문
+      main: 주 메뉴
+      bottom: 하단 메뉴
+      all: 전체 메뉴
+      open: 메뉴 열기
+      close: 메뉴 닫기
+    signup: 회원가입
+    my_points: 내 포인트
+    home:
+      title: 광고를 보면 포인트가 쌓입니다
+      description: 모은 포인트로 룰렛을 돌리고, 상품을 사고, 현금으로 바꿀 수 있습니다.
+      live_ads: 지금 볼 수 있는 광고
+      per_spin: 한 번에 %{point}
+      go_roulette: 돌리러 가기
+    ads:
+      empty: 지금 볼 수 있는 광고가 없습니다. 광고마다 나오는 요일과 시간이 정해져 있습니다.
+      received: 받음
+      login: 로그인하고 포인트 받기
+      done: 포인트를 받았습니다
+      get: "%{point} 받기"
+      more: 자세히 보기
+      call: 전화하기
+    attendance:
+      title: 출석체크
+      streak: "%{count}일 연속 출석 중"
+      start: 오늘부터 시작해 보세요
+      login: 로그인하고 출석하기
+      done: 오늘 출석 완료
+      check: 출석하기
+      month: "%{month}월 출석"
+      prizes: 연속 출석 선물
+      empty: 진행 중인 출석 이벤트가 없습니다.
+    days:
+      one: "%{count}일"
+      other: "%{count}일"
+    cash:
+      amount: 바꿀 금액
+      choose: 선택하세요
+      bank: 은행
+      account: 계좌번호
+      submit: 신청하기
+      hint: 신청하면 포인트가 바로 차감됩니다.
+      history: 신청 내역
+      empty: 신청한 내역이 없습니다.
+    mypage:
+      name: "%{name}님"
+      to_cash: 현금으로 바꾸기
+      requests: 현금전환 신청
+      this_month: 이번 달 출석
+      profile: 내 정보
+      edit: 수정
+      joined: 가입일
+      recent_points: 최근 포인트
+      edit_title: 내 정보 수정
+      basic: 기본 정보
+      save: 저장
+      password: 비밀번호 변경
+      back: 마이페이지로
+    items:
+      one: "%{count}건"
+      other: "%{count}건"
+    points:
+      empty: 포인트 기록이 없습니다.
+    password:
+      min: 6자 이상
+      new: 새 비밀번호
+      new_confirm: 새 비밀번호 확인
+      find: 비밀번호 찾기
+      find_hint: 가입할 때 쓴 이메일로 아이디와 비밀번호 재설정 링크를 보내 드립니다.
+      send: 메일 받기
+      to_login: 로그인으로 돌아가기
+      change: 비밀번호 바꾸기
+    withdraw:
+      title: 회원 탈퇴
+      view_requests: 현금전환 신청 보기
+      points_html: 남은 포인트 <strong>%{point}</strong>와 포인트 내역이 사라집니다.
+      final: 탈퇴하면 되돌릴 수 없고, 다시 가입해도 가입 포인트는 받을 수 없습니다.
+      kept: 아이디, 별명, 이메일, 휴대폰 번호는 탈퇴 회원 기록에 남습니다.
+      orders: 이미 주문한 상품은 주문할 때 적은 주소로 배송됩니다.
+      submit: 탈퇴하기
+    notices:
+      empty: 공지사항이 없습니다.
+    faqs:
+      empty: 등록된 질문이 없습니다.
+    auth:
+      login_id: 아이디 또는 이메일
+      first_time: 처음이신가요?
+      join: 가입하기
+    roulette:
+      title: 포인트 룰렛
+      spin: 돌리기
+      lose: 꽝
+      login: 로그인하면 돌릴 수 있습니다
+      short: 포인트가 부족합니다. 광고를 보고 모아 보세요
+      ready: 가운데 버튼을 누르세요
+      recent: 최근 결과
+      empty: 아직 돌린 기록이 없습니다
+      js:
+        spinning: 돌아가는 중입니다
+        failed: 룰렛을 돌리지 못했습니다. 새로고침한 뒤 다시 해 주세요
+        win: "%{title} 당첨!"
+        bonus: "%{point}를 드립니다"
+        lose: 아쉽지만 꽝입니다
+        now: 방금
+    store:
+      title: 포인트 상점
+      sold_out: 품절
+      empty: 판매 중인 상품이 없습니다.
+      stock: 남은 수량 %{count}개 · %{date}까지 판매
+      login: 로그인하고 구매하기
+      lack: "%{point} 부족합니다"
+      delivery: 배송 정보
+      customer_tel: 주문자 전화번호
+      delivery_tel: 받는 분 전화번호
+      zipcode: 우편번호
+      address: 주소
+      address_detail: 상세 주소
+      note: 배송 요청사항
+      buy: "%{point}로 구매하기"
+      no_orders: 주문한 상품이 없습니다.
+    mail:
+      subject: 비밀번호 재설정
+      greeting_html: "%{name}님, 아이디는 <strong>%{username}</strong>입니다."
+      greeting: "%{name}님, 아이디는 %{username}입니다."
+      press: 아래 버튼을 눌러 새 비밀번호를 정해 주세요. 링크는 30분 동안 쓸 수 있습니다.
+      open: 아래 주소를 열어 새 비밀번호를 정해 주세요. 링크는 30분 동안 쓸 수 있습니다.
+      button: 새 비밀번호 정하기
+      ignore: 요청하신 적이 없다면 이 메일을 무시하세요. 비밀번호는 바뀌지 않습니다.
+    settings:
+      title: 설정
+      theme: 테마
+      language: 언어

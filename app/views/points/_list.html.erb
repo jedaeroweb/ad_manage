@@ -1,0 +1,5 @@
+<ul class="rows panel">
+  <% points.each do |point| %>
+    <li><span><strong><%= point.point_type&.title %></strong><small><%= l point.created_at, format: '%Y.%m.%d %H:%M' %></small></span><%= signed_point(point.amount) %></li>
+  <% end %>
+</ul>

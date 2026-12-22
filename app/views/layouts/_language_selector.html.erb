@@ -1,0 +1,15 @@
+<div class="dropup">
+  <% current = I18n.locale.to_s %>
+  <button type="button" class="lang-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t('front.language_select') %>">
+    <%= lucide_icon(:languages, size: 18) %><span class="flag-icon flag-<%= current %>"></span><span><%= FrontHelper::SITE_LANGUAGES[current] %></span><%= lucide_icon(:chevron_up, size: 14, css: 'lang-caret') %>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end lang-menu">
+    <% FrontHelper::SITE_LANGUAGES.each do |code, label| %>
+      <li>
+        <%= link_to switch_locale_url(code), class: ['dropdown-item', ('active' if code == current)], hreflang: code, lang: code, rel: 'nofollow', 'aria-current': ('true' if code == current), data: { turbo: false } do %>
+          <span class="flag-icon flag-<%= code %>"></span><span><%= label %></span><%= lucide_icon(:check, size: 16) if code == current %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,4 @@
+<% content_for :title, t('front.menu.ads') %>
+<h1 class="page-title"><%= t('front.menu.ads') %></h1>
+<%= render 'list', ads: @ads, viewed_ids: @viewed_ids %>
+<%= paginate @ads, views_prefix: 'admin' %>

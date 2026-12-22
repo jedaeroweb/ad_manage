@@ -1,0 +1,38 @@
+<%# 입력 항목 하나. 컬럼 종류에 맞는 입력 도구를 고른다 %>
+<% narrow = local_assigns.fetch(:narrow, false)
+   invalid = form.object.errors[field.name].any?
+   control = "form-control#{' is-invalid' if invalid}"
+   width = if field.type == :text then 'col-12' elsif narrow then 'col-6 col-md-4 col-xl-3' else 'col-12 col-lg-6' end %>
+<div class="<%= width %>">
+  <% if field.type == :boolean %>
+    <div class="form-check form-switch">
+      <%= form.check_box field.name, class: 'form-check-input', role: 'switch' %>
+      <%= form.label field.name, class: 'form-check-label' %>
+    </div>
+  <% else %>
+    <%= form.label field.name, class: 'form-label' %>
+    <% case field.type %>
+    <% when :reference %>
+      <% if (options = admin_reference_options(field)) %>
+        <%= form.select field.name, options_for_select(options, form.object[field.name]), { include_blank: true }, class: "form-select#{' is-invalid' if invalid}", required: field.required %>
+      <% else %>
+        <%= form.number_field field.name, class: control, min: 0, required: field.required, placeholder: 'ID' %>
+      <% end %>
+    <% when :file %>
+      <% if form.object.public_send(field.name).present? && form.object.persisted? %><div class="mb-2"><%= admin_upload(form.object, field) %></div><% end %>
+      <%= form.file_field field.name, class: control, required: field.required && form.object.new_record? %>
+    <% when :text %>
+      <%= form.text_area field.name, class: control, rows: 6, required: field.required %>
+    <% when :datetime %>
+      <%= form.datetime_local_field field.name, class: control, required: field.required, include_seconds: false %>
+    <% when :date %>
+      <%= form.date_field field.name, class: control, required: field.required %>
+    <% when :integer %>
+      <%= form.number_field field.name, class: control, required: field.required %>
+    <% when :float, :decimal %>
+      <%= form.number_field field.name, class: control, step: :any, required: field.required %>
+    <% else %>
+      <%= form.text_field field.name, class: control, maxlength: field.limit, required: field.required %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,36 @@
+<% content_for :title, @good.title %>
+<article class="detail">
+  <div class="detail-image"><% if (url = good_image(@good)) %><%= image_tag url, alt: @good.title %><% else %><%= lucide_icon(:package, size: 64) %><% end %></div>
+  <div class="detail-body">
+    <h1><%= @good.title %></h1>
+    <p class="price"><%= point_text(@good.price) %></p>
+    <p><%= @good.description_short %></p>
+    <%= simple_format h(@good.description) %>
+    <p class="hint"><%= t('front.store.stock', count: number_with_delimiter(@good.stock_count), date: l(@good.sale_end_time.to_date, format: '%Y.%m.%d')) %></p>
+    <% if !authenticated? %>
+      <%= link_to t('front.store.login'), new_user_session_path, class: 'btn btn-primary btn-lg' %>
+    <% elsif !@good.stock_count.positive? %>
+      <button type="button" class="btn btn-secondary btn-lg" disabled><%= t('front.store.sold_out') %></button>
+    <% elsif Current.user.point < @good.price %>
+      <button type="button" class="btn btn-secondary btn-lg" disabled><%= t('front.store.lack', point: point_text(@good.price - Current.user.point)) %></button>
+    <% end %>
+  </div>
+</article>
+<% if authenticated? && @good.stock_count.positive? && Current.user.point >= @good.price %>
+  <section class="panel form-panel">
+    <h2><%= t('front.store.delivery') %></h2>
+    <%= render 'shared/errors', record: @order %>
+    <%= form_with model: @order, url: store_orders_path do |f| %>
+      <%= hidden_field_tag :store_good_id, @good.id %>
+      <div class="row g-3">
+        <div class="col-sm-6"><%= f.label :customer_tel, t('front.store.customer_tel'), class: 'form-label' %><%= f.telephone_field :customer_tel, class: 'form-control', required: true, maxlength: 40 %></div>
+        <div class="col-sm-6"><%= f.label :delivery_tel, t('front.store.delivery_tel'), class: 'form-label' %><%= f.telephone_field :delivery_tel, class: 'form-control', required: true, maxlength: 40 %></div>
+        <div class="col-sm-4"><%= f.label :delivery_zipcode, t('front.store.zipcode'), class: 'form-label' %><%= f.text_field :delivery_zipcode, class: 'form-control', required: true, maxlength: 40, inputmode: 'numeric' %></div>
+        <div class="col-sm-8"><%= f.label :delivery_address_1, t('front.store.address'), class: 'form-label' %><%= f.text_field :delivery_address_1, class: 'form-control', required: true, maxlength: 40 %></div>
+        <div class="col-12"><%= f.label :delivery_address_2, t('front.store.address_detail'), class: 'form-label' %><%= f.text_field :delivery_address_2, class: 'form-control', maxlength: 40 %></div>
+        <div class="col-12"><%= f.label :delivery_note, t('front.store.note'), class: 'form-label' %><%= f.text_field :delivery_note, class: 'form-control', maxlength: 200 %></div>
+      </div>
+      <%= f.submit t('front.store.buy', point: point_text(@good.price)), class: 'btn btn-primary btn-lg w-100 mt-3' %>
+    <% end %>
+  </section>
+<% end %>

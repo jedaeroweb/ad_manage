@@ -1,0 +1,20 @@
+<% content_for :title, t('front.withdraw.title') %>
+<section class="panel auth-panel">
+  <h1 class="page-title"><%= t('front.withdraw.title') %></h1>
+  <% if @pending %>
+    <p><%= t(:withdraw_blocked) %></p>
+    <%= link_to t('front.withdraw.view_requests'), cash_requests_path, class: 'btn btn-primary w-100' %>
+  <% else %>
+    <ul>
+      <li><%= t('front.withdraw.points_html', point: point_text(Current.user.point)) %></li>
+      <li><%= t('front.withdraw.final') %></li>
+      <li><%= t('front.withdraw.kept') %></li>
+      <li><%= t('front.withdraw.orders') %></li>
+    </ul>
+    <%= form_with url: withdraw_mypage_path, method: :delete do |f| %>
+      <div class="mb-3"><%= f.label :current_password, User.human_attribute_name(:password), class: 'form-label' %><%= f.password_field :current_password, class: 'form-control form-control-lg', required: true, autocomplete: 'current-password' %></div>
+      <%= f.submit t('front.withdraw.submit'), class: 'btn btn-danger btn-lg w-100' %>
+    <% end %>
+  <% end %>
+  <p class="hint"><%= link_to t('front.mypage.back'), mypage_path %></p>
+</section>

@@ -1,0 +1,15 @@
+<% if goods.any? %>
+  <ul class="tiles">
+    <% goods.each do |good| %>
+      <li>
+        <%= link_to store_good_path(good), class: 'tile' do %>
+          <span class="tile-image"><% if (url = good_image(good)) %><%= image_tag url, alt: '', loading: 'lazy' %><% else %><%= lucide_icon(:package, size: 32) %><% end %></span>
+          <strong><%= good.title %></strong>
+          <span class="tile-meta"><%= good.stock_count.positive? ? point_text(good.price) : t('front.store.sold_out') %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty"><%= t('front.store.empty') %></p>
+<% end %>

@@ -1,0 +1,52 @@
+<%# 검색: 검색어 + 참조 테이블 + 사용 여부 + 등록일. 참조가 많은 테이블은 번호로 찾는다.
+    company 신청서의 "추가 내용"처럼 제목을 눌러 열고 닫는다. 처음에는 닫혀 있고, 조건을 걸어 찾은 뒤에는 열어 둔다 %>
+<% model = @resource.model
+   toggle = @resource.toggle_column
+   applied = admin_filter_params.size - (params[:start_date].present? && params[:end_date].present? ? 1 : 0) %>
+<details class="admin-search"<%= ' open' if applied.positive? %>>
+  <summary class="admin-search-summary">
+    <span class="admin-search-title"><%= lucide_icon(:search, size: 18) %><%= t(:search) %></span>
+    <% if applied.positive? %><span class="badge rounded-pill text-bg-primary"><%= t(:search_applied, count: applied) %></span><% end %>
+    <span class="admin-search-caret" aria-hidden="true"></span>
+  </summary>
+<%= form_with url: admin_list_path(@resource), method: :get, class: 'card' do %>
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-6 col-xl-3">
+        <%= label_tag :q, t(:search_word), class: 'form-label' %>
+        <%= search_field_tag :q, params[:q], class: 'form-control form-control-sm' %>
+      </div>
+      <% @filters.each do |field| %>
+        <div class="col-6 col-md-3 col-xl-2">
+          <%= label_tag field.name, model.human_attribute_name(field.name), class: 'form-label' %>
+          <% if (options = admin_reference_options(field)) %>
+            <%= select_tag field.name, options_for_select(options, params[field.name].to_s), include_blank: t(:all), class: 'form-select form-select-sm' %>
+          <% else %>
+            <%= number_field_tag field.name, params[field.name], min: 1, class: 'form-control form-control-sm', placeholder: 'ID' %>
+          <% end %>
+        </div>
+      <% end %>
+      <% if toggle %>
+        <div class="col-6 col-md-3 col-xl-2">
+          <%= label_tag toggle, model.human_attribute_name(toggle), class: 'form-label' %>
+          <%= select_tag toggle, options_for_select([[t(:flag_true), '1'], [t(:flag_false), '0']], params[toggle]), include_blank: t(:all), class: 'form-select form-select-sm' %>
+        </div>
+      <% end %>
+      <% if model.column_names.include?('created_at') %>
+        <div class="col-12 col-md-6 col-xl-4">
+          <%= label_tag :start_date, model.human_attribute_name(:created_at), class: 'form-label' %>
+          <div class="input-group input-group-sm">
+            <%= date_field_tag :start_date, params[:start_date], class: 'form-control' %>
+            <span class="input-group-text">~</span>
+            <%= date_field_tag :end_date, params[:end_date], class: 'form-control', 'aria-label': t(:end_date) %>
+          </div>
+        </div>
+      <% end %>
+      <div class="col-auto">
+        <%= submit_tag t(:search), name: nil, class: 'btn btn-sm btn-success' %>
+        <%= link_to t(:search_reset), admin_list_path(@resource), class: 'btn btn-sm btn-outline-secondary' if admin_filter_params.any? %>
+      </div>
+    </div>
+  </div>
+<% end %>
+</details>

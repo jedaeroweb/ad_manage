@@ -1,0 +1,227 @@
+# 회원 화면 문구 (영어). ko_user / en_user / zh-CN_user / ja_user 는 같은 키를 함께 고친다
+# front.db 는 DB 에 기본으로 들어 있는 한국어 제목의 번역이다. 관리자가 제목을 바꾸면 바꾼 제목이 그대로 나온다
+en:
+  login: Log in
+  logout: Log out
+  link_list: Back to list
+  view_all: View all
+  theme_toggle: Switch light/dark theme
+  point_not_enough: You don't have enough points
+  ad_already_viewed: You already received points for this ad
+  ad_closed: This ad no longer gives points
+  ad_rewarded: You received %{amount} points
+  good_sold_out: This item is sold out or no longer on sale
+  order_placed: Your order has been placed
+  cash_requested: Your cash-out request has been submitted
+  attendance_checked: Checked in. You are on a %{count}-day streak
+  attendance_already: You already checked in today
+  attendance_closed: There is no check-in event right now
+  profile_updated: Your profile has been updated
+  password_updated: Your password has been changed
+  reset_mail_sent: If this email is registered, we sent a reset link. Please check your spam folder too
+  reset_expired: This link has expired or was already used. Please request a new one
+  reset_done: Your password has been changed. Please log in with the new password
+  withdraw_blocked: You can't delete your account while a cash-out request is being processed. Please try again once it is complete
+  withdraw_wrong_password: The password is incorrect
+  rejoined_without_point: Welcome back. Sign-up points are not given when you rejoin after deleting an account
+  withdraw_done: Your account has been deleted. Thank you for using our service
+  views:
+    pagination:
+      first: First
+      previous: Previous
+      next: Next
+      last: Last
+  auth:
+    unauthenticated: Please log in first
+    invalid: The ID or password is incorrect
+    disabled: This account has been suspended. Please contact the administrator
+    signed_up: Welcome! Your account has been created
+    rate_limited: Too many attempts. Please try again in a few minutes
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              no_at_sign: can't contain @
+            current_password:
+              invalid: is incorrect
+      messages:
+        blank: can't be blank
+        required: must be selected
+        invalid: is invalid
+        taken: is already in use
+        confirmation: doesn't match
+        too_long: is too long (maximum is %{count} characters)
+        too_short: is too short (minimum is %{count} characters)
+        not_a_number: is not a number
+        not_an_integer: must be an integer
+    attributes:
+      user:
+        username: ID
+        nickname: Nickname
+        email: Email
+        mobile_num: Mobile number
+        password: Password
+        current_password: Current password
+        password_confirmation: Confirm password
+      store_order:
+        customer_tel: Your phone number
+        delivery_tel: Recipient's phone number
+        delivery_zipcode: Postal code
+        delivery_address_1: Address
+        delivery_address_2: Address details
+        delivery_note: Delivery note
+      request:
+        request_setting: Amount
+        request_setting_id: Amount
+        bank: Bank
+        bank_id: Bank
+        account_number: Account number
+        amount: Amount
+  front:
+    meta_description: "%{name}: watch ads and earn points"
+    language_select: Select language
+    menu:
+      home: Home
+      ads: Ads
+      roulette: Roulette
+      store: Store
+      attendance: Check-in
+      cash: Cash out
+      mypage: My page
+      points: Point history
+      orders: Orders
+      notices: Notices
+      faqs: FAQ
+      main: Main menu
+      bottom: Bottom menu
+      all: All menus
+      open: Open menu
+      close: Close menu
+    signup: Sign up
+    my_points: My points
+    home:
+      title: Watch ads, earn points
+      description: Use your points to spin the roulette, buy items or cash out.
+      live_ads: Ads you can watch now
+      per_spin: "%{point} per spin"
+      go_roulette: Go spin
+    ads:
+      empty: There are no ads to watch right now. Each ad is shown on set days and hours.
+      received: Received
+      login: Log in to earn points
+      done: Points received
+      get: Get %{point}
+      more: Learn more
+      call: Call
+    attendance:
+      title: Daily check-in
+      streak: "%{count}-day streak"
+      start: Start today
+      login: Log in to check in
+      done: Checked in today
+      check: Check in
+      month: Check-ins for month %{month}
+      prizes: Streak rewards
+      empty: There is no check-in event right now.
+    days:
+      one: "%{count} day"
+      other: "%{count} days"
+    cash:
+      amount: Amount to cash out
+      choose: Please select
+      bank: Bank
+      account: Account number
+      submit: Request
+      hint: Points are deducted as soon as you submit.
+      history: Request history
+      empty: You have no requests yet.
+    mypage:
+      name: "%{name}"
+      to_cash: Cash out
+      requests: Cash-out requests
+      this_month: Check-ins this month
+      profile: My info
+      edit: Edit
+      joined: Joined
+      recent_points: Recent points
+      edit_title: Edit my info
+      basic: Basic info
+      save: Save
+      password: Change password
+      back: Back to my page
+    items:
+      one: "%{count}"
+      other: "%{count}"
+    points:
+      empty: You have no point history yet.
+    password:
+      min: At least 6 characters
+      new: New password
+      new_confirm: Confirm new password
+      find: Forgot password
+      find_hint: We will send your ID and a password reset link to the email you signed up with.
+      send: Send email
+      to_login: Back to log in
+      change: Change password
+    withdraw:
+      title: Delete account
+      view_requests: View cash-out requests
+      points_html: Your remaining <strong>%{point}</strong> and point history will be lost.
+      final: This can't be undone, and you won't get sign-up points if you join again.
+      kept: Your ID, nickname, email and mobile number are kept in the deleted-member records.
+      orders: Items you already ordered will be shipped to the address you entered.
+      submit: Delete my account
+    notices:
+      empty: There are no notices.
+    faqs:
+      empty: There are no questions yet.
+    auth:
+      login_id: ID or email
+      first_time: New here?
+      join: Create account
+    roulette:
+      title: Point roulette
+      spin: Spin
+      lose: No win
+      login: Log in to spin
+      short: Not enough points. Watch ads to earn more
+      ready: Press the button in the middle
+      recent: Recent results
+      empty: You haven't played yet
+      js:
+        spinning: Spinning...
+        failed: The roulette could not spin. Please refresh and try again
+        win: 'You won: %{title}!'
+        bonus: You get %{point}
+        lose: No win this time
+        now: Just now
+    store:
+      title: Point store
+      sold_out: Sold out
+      empty: There are no items on sale.
+      stock: "%{count} left · On sale until %{date}"
+      login: Log in to buy
+      lack: You need %{point} more
+      delivery: Delivery info
+      customer_tel: Your phone number
+      delivery_tel: Recipient's phone number
+      zipcode: Postal code
+      address: Address
+      address_detail: Address details
+      note: Delivery note
+      buy: Buy for %{point}
+      no_orders: You have no orders yet.
+    mail:
+      subject: Reset your password
+      greeting_html: Hello %{name}, your ID is <strong>%{username}</strong>.
+      greeting: Hello %{name}, your ID is %{username}.
+      press: Press the button below to set a new password. The link works for 30 minutes.
+      open: Open the address below to set a new password. The link works for 30 minutes.
+      button: Set new password
+      ignore: If you didn't request this, please ignore this email. Your password won't change.
+    settings:
+      title: Settings
+      theme: Theme
+      language: Language

@@ -1,0 +1,36 @@
+<% content_for :title, t('front.menu.roulette') %>
+<div class="roulette" data-controller="roulette" data-roulette-url-value="<%= roulette_path %>" data-roulette-cost-value="<%= @cost %>"
+     data-roulette-texts-value="<%= t('front.roulette.js').to_json %>">
+  <section class="roulette-stage">
+    <% if @background %><%= image_tag @background.photo.large_thumb.url, alt: '', class: 'roulette-background' %><% end %>
+    <h1><%= t('front.roulette.title') %></h1>
+    <div class="wheel-box">
+      <span class="wheel-pointer" aria-hidden="true"></span>
+      <%= roulette_wheel(@slots) %>
+      <% if authenticated? %>
+        <button type="button" class="wheel-button" data-roulette-target="spin" data-action="roulette#spin" <%= 'disabled' if Current.user.point < @cost %>><%= t('front.roulette.spin') %><small><%= point_text(@cost) %></small></button>
+      <% else %>
+        <%= link_to new_user_session_path, class: 'wheel-button' do %><%= t(:login) %><small><%= point_text(@cost) %></small><% end %>
+      <% end %>
+    </div>
+    <p class="roulette-result" data-roulette-target="result" role="status">
+      <% if !authenticated? %><%= t('front.roulette.login') %>
+      <% elsif Current.user.point < @cost %><%= t('front.roulette.short') %>
+      <% else %><%= t('front.roulette.ready') %><% end %>
+    </p>
+    <%= image_tag 'data:,', alt: '', class: 'roulette-present', hidden: true, data: { roulette_target: 'present' } %>
+    <% if authenticated? %><p class="roulette-balance"><%= t('front.my_points') %> <strong data-point-balance><%= point_text(Current.user.point) %></strong></p><% end %>
+  </section>
+
+  <% if authenticated? %>
+    <section>
+      <h2><%= t('front.roulette.recent') %></h2>
+      <ul class="rows" data-roulette-target="history">
+        <% @plays.each do |play| %>
+          <li><span><%= roulette_result_title(play) %></span><time><%= l play.created_at, format: '%m.%d %H:%M' %></time></li>
+        <% end %>
+      </ul>
+      <p class="empty" data-roulette-target="empty" <%= 'hidden' if @plays.any? %>><%= t('front.roulette.empty') %></p>
+    </section>
+  <% end %>
+</div>

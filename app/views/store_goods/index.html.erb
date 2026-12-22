@@ -1,0 +1,4 @@
+<% content_for :title, t('front.menu.store') %>
+<div class="section-head"><h1 class="page-title"><%= t('front.store.title') %></h1><% if authenticated? %><%= link_to t('front.menu.orders'), store_orders_path %><% end %></div>
+<%= render 'list', goods: @goods %>
+<%= paginate @goods, views_prefix: 'admin' %>

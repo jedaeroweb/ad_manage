@@ -1,0 +1,24 @@
+<% content_for :title, t('front.menu.attendance') %>
+<h1 class="page-title"><%= @event&.title || t('front.attendance.title') %></h1>
+<% if @event %>
+  <section class="panel">
+    <div class="section-head">
+      <p><%= @streak.positive? ? t('front.attendance.streak', count: @streak) : t('front.attendance.start') %></p>
+      <% if !authenticated? %><%= link_to t('front.attendance.login'), new_user_session_path, class: 'btn btn-primary' %>
+      <% elsif @days.include?(Date.current) %><button type="button" class="btn btn-secondary" disabled><%= t('front.attendance.done') %></button>
+      <% else %><%= button_to t('front.attendance.check'), attendance_path, class: 'btn btn-primary' %><% end %>
+    </div>
+    <ol class="calendar" aria-label="<%= t('front.attendance.month', month: Date.current.month) %>">
+      <% t('date.abbr_day_names').each do |day| %><li class="calendar-head" aria-hidden="true"><%= day %></li><% end %>
+      <% Date.current.all_month.each do |date| %>
+        <li class="<%= class_names('checked': @days.include?(date), 'today': date == Date.current) %>"<%= raw(" style=\"grid-column-start:#{date.wday + 1}\"") if date.day == 1 %>><%= date.day %></li>
+      <% end %>
+    </ol>
+  </section>
+  <% if @prizes.any? %>
+    <h2><%= t('front.attendance.prizes') %></h2>
+    <ul class="rows panel"><% @prizes.each do |prize| %><li><strong><%= prize.title %></strong><span><%= t('front.days', count: prize.count) %></span></li><% end %></ul>
+  <% end %>
+<% else %>
+  <p class="empty"><%= t('front.attendance.empty') %></p>
+<% end %>

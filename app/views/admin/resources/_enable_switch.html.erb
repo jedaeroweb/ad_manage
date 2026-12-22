@@ -1,0 +1,10 @@
+<%# 목록의 사용 여부 스위치. 바꾸면 바로 저장된다 (enable_toggle_controller.js) %>
+<% dom_id_value = "enable_#{dom_id(record)}" %>
+<div class="form-check form-switch" data-controller="enable-toggle"
+     data-enable-toggle-url-value="<%= admin_toggle_path(@resource, record) %>"
+     data-enable-toggle-shown-value="<%= t(:flag_true) %>" data-enable-toggle-hidden-value="<%= t(:flag_false) %>"
+     data-enable-toggle-error-value="<%= t(:message_save_failed) %>">
+  <input class="form-check-input" type="checkbox" role="switch" id="<%= dom_id_value %>"
+         data-enable-toggle-target="input" data-action="enable-toggle#change" <%= 'checked' if record[column] %>>
+  <label class="form-check-label" for="<%= dom_id_value %>" data-enable-toggle-target="label"><%= record[column] ? t(:flag_true) : t(:flag_false) %></label>
+</div>

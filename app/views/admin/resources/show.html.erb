@@ -1,0 +1,51 @@
+<% model = @resource.model %>
+<section id="show-<%= @resource.singular.dasherize %>">
+  <article class="card">
+    <h2 class="card-header h4 mt-0"><%= model.model_name.human %> · <%= admin_reference_label(@record) %></h2>
+    <div class="card-body">
+      <%= render 'details', record: @record, fields: @resource.show_fields %>
+    </div>
+  </article>
+
+  <% @resource.nested.each do |name| %>
+    <% nested = @record.public_send(name) %>
+    <% next unless nested %>
+    <article class="card">
+      <h3 class="card-header h5 mt-0"><%= nested.class.model_name.human %></h3>
+      <div class="card-body">
+        <%= render 'details', record: nested, fields: @resource.nested_fields(name) %>
+      </div>
+    </article>
+  <% end %>
+
+  <% children = @resource.children.select { |child, _| admin_can?(:read, child) } %>
+  <% if children.any? %>
+    <article class="card">
+      <h3 class="card-header h5 mt-0"><%= t(:related_data) %></h3>
+      <ul class="list-group list-group-flush">
+        <% children.each do |child, foreign_key| %>
+          <li class="list-group-item dashboard-row">
+            <span>
+              <%= link_to child.model.model_name.human, admin_list_path(child, foreign_key => @record.id) %>
+              <small class="text-body-secondary"><%= child.model.human_attribute_name(foreign_key) %></small>
+            </span>
+            <span class="dashboard-row-side">
+              <span class="badge rounded-pill text-bg-secondary"><%= number_with_delimiter(child.model.where(foreign_key => @record.id).count) %></span>
+              <% if admin_can?(:create, child) %>
+                <%= link_to t(:link_new), admin_new_path(child, foreign_key => @record.id), class: 'btn btn-sm btn-outline-secondary' %>
+              <% end %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    </article>
+  <% end %>
+
+  <div class="d-flex justify-content-between">
+    <%= link_to t(:link_list), admin_list_path(@resource), class: 'btn btn-secondary' %>
+    <div class="d-flex gap-2">
+      <%= link_to t(:link_edit), admin_edit_path(@resource, @record), class: 'btn btn-secondary' if admin_can?(:update, @resource) %>
+      <%= link_to t(:link_delete), admin_record_path(@record, @resource), method: :delete, data: { confirm: t(:delete_cascade_confirm) }, class: 'btn btn-danger' if admin_can?(:delete, @resource) %>
+    </div>
+  </div>
+</section>

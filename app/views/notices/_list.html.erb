@@ -1,0 +1,7 @@
+<% if notices.any? %>
+  <ul class="rows panel">
+    <% notices.each do |notice| %><li><%= link_to notice.title, notice_path(notice) %><time><%= l notice.created_at.to_date, format: '%Y.%m.%d' %></time></li><% end %>
+  </ul>
+<% else %>
+  <p class="empty"><%= t('front.notices.empty') %></p>
+<% end %>

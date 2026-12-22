@@ -1,0 +1,21 @@
+<% content_for :title, @ad.title %>
+<article class="detail">
+  <div class="detail-image"><% if (url = ad_image(@ad)) %><%= image_tag url, alt: @ad.title %><% else %><%= lucide_icon(:megaphone, size: 64) %><% end %></div>
+  <div class="detail-body">
+    <h1><%= @ad.title %></h1>
+    <p><%= @ad.description %></p>
+    <% if !authenticated? %>
+      <%= link_to t('front.ads.login'), new_user_session_path, class: 'btn btn-primary btn-lg' %>
+    <% elsif @ad.viewed_by?(Current.user) %>
+      <button type="button" class="btn btn-secondary btn-lg" disabled><%= t('front.ads.done') %></button>
+    <% elsif @ad.view_reward.positive? %>
+      <%= button_to t('front.ads.get', point: point_text(@ad.view_reward)), reward_ad_path(@ad), class: 'btn btn-primary btn-lg' %>
+    <% end %>
+    <% if (url = ad_web_url(@ad)) %>
+      <%= link_to @ad.ad_option.web_comment.presence || t('front.ads.more'), url, target: '_blank', rel: 'noopener nofollow', class: 'btn btn-outline-secondary' %>
+    <% end %>
+    <% if @ad.ad_option&.callback_flag && @ad.ad_option.callback_number.present? %>
+      <%= link_to @ad.ad_option.callback_comment.presence || t('front.ads.call'), "tel:#{@ad.ad_option.callback_number.gsub(/[^\d+]/, '')}", class: 'btn btn-outline-secondary' %>
+    <% end %>
+  </div>
+</article>

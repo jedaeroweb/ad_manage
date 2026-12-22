@@ -1,0 +1,8 @@
+<dl class="row admin-dl mb-0">
+  <% fields.each do |field| %>
+    <div class="<%= field.type == :text ? 'col-12' : 'col-6 col-lg-4 col-xxl-3' %>">
+      <dt><%= record.class.human_attribute_name(field.name) %></dt>
+      <dd class="admin-value"><%= admin_value(record, field) %></dd>
+    </div>
+  <% end %>
+</dl>

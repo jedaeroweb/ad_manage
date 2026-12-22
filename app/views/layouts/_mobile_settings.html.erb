@@ -1,0 +1,24 @@
+<%# 모바일 슬라이드 메뉴 맨 아래의 설정. 누르면 테마, 언어, 주소가 펼쳐진다 %>
+<div class="mobile-settings">
+  <button type="button" class="mobile-settings-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#mobile-settings" aria-expanded="false" aria-controls="mobile-settings">
+    <%= lucide_icon(:settings, size: 20) %><span><%= t('front.settings.title') %></span><%= lucide_icon(:chevron_up, size: 16, css: 'mobile-settings-caret') %>
+  </button>
+  <div id="mobile-settings" class="collapse">
+    <div class="mobile-settings-body">
+      <div class="mobile-settings-theme">
+        <span><%= t('front.settings.theme') %></span>
+        <button type="button" class="theme-toggle" data-action="theme#toggle" aria-label="<%= t(:theme_toggle) %>" title="<%= t(:theme_toggle) %>">
+          <%= lucide_icon(:moon, size: 18, css: 'theme-icon-moon') %><%= lucide_icon(:sun, size: 18, css: 'theme-icon-sun') %>
+        </button>
+      </div>
+      <p id="mobile-settings-language"><%= t('front.settings.language') %></p>
+      <ul class="mobile-settings-languages" aria-labelledby="mobile-settings-language">
+        <% FrontHelper::SITE_LANGUAGES.each do |code, label| %>
+          <% active = code == I18n.locale.to_s %>
+          <li><%= link_to switch_locale_url(code), class: ('active' if active), hreflang: code, lang: code, rel: 'nofollow', 'aria-current': ('true' if active), data: { turbo: false } do %><span class="flag-icon flag-<%= code %>"></span><span><%= label %></span><% end %></li>
+        <% end %>
+      </ul>
+      <%= render 'layouts/address' %>
+    </div>
+  </div>
+</div>

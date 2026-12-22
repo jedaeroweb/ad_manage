@@ -1,0 +1,11 @@
+<% content_for :title, t('front.password.new') %>
+<section class="panel auth-panel">
+  <h1 class="page-title"><%= t('front.password.new') %></h1>
+  <%= render 'shared/errors', record: @user %>
+  <%= form_with url: password_reset_path, scope: :user, method: :patch do |f| %>
+    <%= hidden_field_tag :token, @token, id: nil %>
+    <div class="mb-3"><%= f.label :password, t('front.password.new'), class: 'form-label' %><%= f.password_field :password, class: 'form-control form-control-lg', required: true, minlength: 6, autofocus: true, autocomplete: 'new-password' %><div class="form-text"><%= t('front.password.min') %></div></div>
+    <div class="mb-3"><%= f.label :password_confirmation, t('front.password.new_confirm'), class: 'form-label' %><%= f.password_field :password_confirmation, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %></div>
+    <%= f.submit t('front.password.change'), class: 'btn btn-primary btn-lg w-100' %>
+  <% end %>
+</section>

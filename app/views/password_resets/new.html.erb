@@ -1,0 +1,10 @@
+<% content_for :title, t('front.password.find') %>
+<section class="panel auth-panel">
+  <h1 class="page-title"><%= t('front.password.find') %></h1>
+  <p><%= t('front.password.find_hint') %></p>
+  <%= form_with url: password_reset_path do |f| %>
+    <div class="mb-3"><%= f.label :email, User.human_attribute_name(:email), class: 'form-label' %><%= f.email_field :email, class: 'form-control form-control-lg', required: true, autofocus: true, autocomplete: 'email' %></div>
+    <%= f.submit t('front.password.send'), class: 'btn btn-primary btn-lg w-100' %>
+  <% end %>
+  <p class="hint"><%= link_to t('front.password.to_login'), new_user_session_path %></p>
+</section>

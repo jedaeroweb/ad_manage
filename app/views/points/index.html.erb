@@ -1,0 +1,9 @@
+<% content_for :title, t('front.menu.points') %>
+<h1 class="page-title"><%= t('front.menu.points') %></h1>
+<p><%= t('front.my_points') %> <strong><%= point_text(Current.user.point) %></strong></p>
+<% if @points.any? %>
+  <%= render 'list', points: @points %>
+  <%= paginate @points, views_prefix: 'admin' %>
+<% else %>
+  <p class="empty"><%= t('front.points.empty') %></p>
+<% end %>

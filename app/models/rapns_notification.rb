@@ -1,0 +1,2 @@
+class RapnsNotification < ApplicationRecord
+end

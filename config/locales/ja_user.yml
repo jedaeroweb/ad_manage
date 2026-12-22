@@ -1,0 +1,228 @@
+# 회원 화면 문구 (일본어). ko_user / en_user / zh-CN_user / ja_user 는 같은 키를 함께 고친다
+# front.db 는 DB 에 기본으로 들어 있는 한국어 제목의 번역이다. 관리자가 제목을 바꾸면 바꾼 제목이 그대로 나온다
+ja:
+  service_name: Jedaero Ads
+  login: ログイン
+  logout: ログアウト
+  link_list: 一覧へ戻る
+  view_all: すべて見る
+  theme_toggle: ライト/ダークテーマの切り替え
+  point_not_enough: ポイントが足りません
+  ad_already_viewed: この広告のポイントはすでに受け取っています
+  ad_closed: この広告のポイント付与は終了しました
+  ad_rewarded: "%{amount}ポイントを獲得しました"
+  good_sold_out: 売り切れ、または販売が終了した商品です
+  order_placed: ご注文を受け付けました
+  cash_requested: 換金を申請しました
+  attendance_checked: チェックインしました。%{count}日連続です
+  attendance_already: 本日はすでにチェックイン済みです
+  attendance_closed: 現在開催中の出席イベントはありません
+  profile_updated: 会員情報を変更しました
+  password_updated: パスワードを変更しました
+  reset_mail_sent: 登録済みのメールアドレスであれば、再設定リンクを送信しました。届かない場合は迷惑メールフォルダもご確認ください
+  reset_expired: リンクの有効期限が切れているか、すでに使用されています。もう一度お申し込みください
+  reset_done: パスワードを変更しました。新しいパスワードでログインしてください
+  withdraw_blocked: 処理中の換金申請があるため退会できません。処理が完了してからもう一度お試しください
+  withdraw_wrong_password: パスワードが正しくありません
+  rejoined_without_point: おかえりなさい。退会後の再登録では登録ポイントは付与されません
+  withdraw_done: 退会しました。ご利用ありがとうございました
+  views:
+    pagination:
+      first: 最初
+      previous: 前へ
+      next: 次へ
+      last: 最後
+  auth:
+    unauthenticated: 先にログインしてください
+    invalid: IDまたはパスワードが正しくありません
+    disabled: このアカウントは利用停止中です。管理者にお問い合わせください
+    signed_up: ようこそ！会員登録が完了しました
+    rate_limited: 試行回数が多すぎます。しばらくしてからもう一度お試しください
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            username:
+              no_at_sign: に@は使えません
+            current_password:
+              invalid: が正しくありません
+      messages:
+        blank: を入力してください
+        required: を選択してください
+        invalid: が正しくありません
+        taken: はすでに使われています
+        confirmation: が一致しません
+        too_long: は%{count}文字以内で入力してください
+        too_short: は%{count}文字以上で入力してください
+        not_a_number: は数値で入力してください
+        not_an_integer: は整数で入力してください
+    attributes:
+      user:
+        username: ID
+        nickname: ニックネーム
+        email: メールアドレス
+        mobile_num: 携帯電話番号
+        password: パスワード
+        current_password: 現在のパスワード
+        password_confirmation: パスワード（確認）
+      store_order:
+        customer_tel: 注文者の電話番号
+        delivery_tel: 受取人の電話番号
+        delivery_zipcode: 郵便番号
+        delivery_address_1: 住所
+        delivery_address_2: 建物名・部屋番号
+        delivery_note: 配送に関するご要望
+      request:
+        request_setting: 金額
+        request_setting_id: 金額
+        bank: 銀行
+        bank_id: 銀行
+        account_number: 口座番号
+        amount: 金額
+  front:
+    meta_description: 広告を見てポイントを貯める%{name}
+    language_select: 言語を選択
+    menu:
+      home: ホーム
+      ads: 広告
+      roulette: ルーレット
+      store: ショップ
+      attendance: 出席
+      cash: 換金
+      mypage: マイページ
+      points: ポイント履歴
+      orders: 注文履歴
+      notices: お知らせ
+      faqs: よくある質問
+      main: メインメニュー
+      bottom: 下部メニュー
+      all: 全メニュー
+      open: メニューを開く
+      close: メニューを閉じる
+    signup: 会員登録
+    my_points: 所持ポイント
+    home:
+      title: 広告を見るとポイントが貯まります
+      description: 貯めたポイントでルーレットを回したり、商品を購入したり、現金に交換したりできます。
+      live_ads: 今見られる広告
+      per_spin: 1回%{point}
+      go_roulette: 回しに行く
+    ads:
+      empty: 現在見られる広告はありません。広告ごとに表示される曜日と時間が決まっています。
+      received: 獲得済み
+      login: ログインしてポイントをもらう
+      done: ポイント獲得済み
+      get: "%{point}をもらう"
+      more: 詳しく見る
+      call: 電話をかける
+    attendance:
+      title: 出席チェック
+      streak: "%{count}日連続チェックイン中"
+      start: 今日から始めましょう
+      login: ログインしてチェックイン
+      done: 本日チェックイン済み
+      check: チェックインする
+      month: "%{month}月の出席"
+      prizes: 連続出席プレゼント
+      empty: 現在開催中の出席イベントはありません。
+    days:
+      one: "%{count}日"
+      other: "%{count}日"
+    cash:
+      amount: 換金する金額
+      choose: 選択してください
+      bank: 銀行
+      account: 口座番号
+      submit: 申請する
+      hint: 申請するとすぐにポイントが差し引かれます。
+      history: 申請履歴
+      empty: 申請履歴はありません。
+    mypage:
+      name: "%{name}さん"
+      to_cash: 現金に交換
+      requests: 換金申請
+      this_month: 今月の出席
+      profile: 会員情報
+      edit: 変更
+      joined: 登録日
+      recent_points: 最近のポイント
+      edit_title: 会員情報の変更
+      basic: 基本情報
+      save: 保存
+      password: パスワードの変更
+      back: マイページへ戻る
+    items:
+      one: "%{count}件"
+      other: "%{count}件"
+    points:
+      empty: ポイント履歴はありません。
+    password:
+      min: 6文字以上
+      new: 新しいパスワード
+      new_confirm: 新しいパスワード（確認）
+      find: パスワードをお忘れの方
+      find_hint: 登録時のメールアドレスに、IDとパスワード再設定リンクをお送りします。
+      send: メールを受け取る
+      to_login: ログインへ戻る
+      change: パスワードを変更する
+    withdraw:
+      title: 退会
+      view_requests: 換金申請を見る
+      points_html: 残りの<strong>%{point}</strong>とポイント履歴は失われます。
+      final: 退会すると元に戻せません。再登録しても登録ポイントは受け取れません。
+      kept: ID、ニックネーム、メールアドレス、携帯電話番号は退会会員の記録に残ります。
+      orders: 注文済みの商品は、注文時に入力した住所へ配送されます。
+      submit: 退会する
+    notices:
+      empty: お知らせはありません。
+    faqs:
+      empty: 登録された質問はありません。
+    auth:
+      login_id: IDまたはメールアドレス
+      first_time: 初めての方はこちら
+      join: 登録する
+    roulette:
+      title: ポイントルーレット
+      spin: 回す
+      lose: はずれ
+      login: ログインすると回せます
+      short: ポイントが足りません。広告を見て貯めましょう
+      ready: 中央のボタンを押してください
+      recent: 最近の結果
+      empty: まだ回した記録がありません
+      js:
+        spinning: 回転中です
+        failed: ルーレットを回せませんでした。ページを再読み込みしてもう一度お試しください
+        win: "%{title}が当たりました！"
+        bonus: "%{point}を差し上げます"
+        lose: 残念、はずれです
+        now: たった今
+    store:
+      title: ポイントショップ
+      sold_out: 売り切れ
+      empty: 販売中の商品はありません。
+      stock: 残り%{count}個 · %{date}まで販売
+      login: ログインして購入
+      lack: "%{point}足りません"
+      delivery: 配送情報
+      customer_tel: 注文者の電話番号
+      delivery_tel: 受取人の電話番号
+      zipcode: 郵便番号
+      address: 住所
+      address_detail: 建物名・部屋番号
+      note: 配送に関するご要望
+      buy: "%{point}で購入"
+      no_orders: 注文した商品はありません。
+    mail:
+      subject: パスワードの再設定
+      greeting_html: "%{name}さん、IDは<strong>%{username}</strong>です。"
+      greeting: "%{name}さん、IDは%{username}です。"
+      press: 下のボタンを押して新しいパスワードを設定してください。リンクは30分間有効です。
+      open: 下のアドレスを開いて新しいパスワードを設定してください。リンクは30分間有効です。
+      button: 新しいパスワードを設定する
+      ignore: お心当たりがない場合は、このメールを無視してください。パスワードは変更されません。
+    settings:
+      title: 設定
+      theme: テーマ
+      language: 言語

@@ -1,0 +1,40 @@
+<% content_for :title, t('front.menu.mypage') %>
+<h1 class="page-title"><%= t('front.menu.mypage') %></h1>
+<section class="balance">
+  <div>
+    <h2><%= t('front.mypage.name', name: Current.user.nickname.presence || Current.user.username) %></h2>
+    <p class="balance-amount" data-point-balance><%= point_text(Current.user.point) %></p>
+  </div>
+  <div class="balance-links">
+    <%= link_to t('front.menu.points'), points_path, class: 'btn btn-light' %>
+    <%= link_to t('front.mypage.to_cash'), cash_requests_path, class: 'btn btn-outline-light' %>
+  </div>
+</section>
+
+<ul class="summary">
+  <% [[t('front.menu.orders'), store_orders_path, :package, t('front.items', count: @order_count)], [t('front.mypage.requests'), cash_requests_path, :coins, t('front.items', count: @request_count)],
+      [t('front.mypage.this_month'), attendance_path, :calendar_check, t('front.days', count: @attendance_count)]].each do |label, path, icon, value| %>
+    <li><%= link_to path do %><%= lucide_icon(icon, size: 22) %><span><%= label %></span><strong><%= value %></strong><% end %></li>
+  <% end %>
+</ul>
+
+<div class="mypage-columns">
+  <section>
+    <div class="section-head"><h2><%= t('front.mypage.profile') %></h2><%= link_to t('front.mypage.edit'), edit_mypage_path %></div>
+    <dl class="rows panel profile">
+      <% %i[username nickname email mobile_num].each do |name| %>
+        <div><dt><%= User.human_attribute_name(name) %></dt><dd><%= Current.user[name].presence || '-' %></dd></div>
+      <% end %>
+      <div><dt><%= t('front.mypage.joined') %></dt><dd><%= l Current.user.created_at.to_date, format: '%Y.%m.%d' %></dd></div>
+    </dl>
+    <%= button_to t(:logout), destroy_user_session_path, method: :delete, class: 'btn btn-outline-secondary', form: { data: { turbo: false } } %>
+  </section>
+  <section>
+    <div class="section-head"><h2><%= t('front.mypage.recent_points') %></h2><%= link_to t(:view_all), points_path %></div>
+    <% if @points.any? %>
+      <%= render 'points/list', points: @points %>
+    <% else %>
+      <p class="empty"><%= t('front.points.empty') %></p>
+    <% end %>
+  </section>
+</div>

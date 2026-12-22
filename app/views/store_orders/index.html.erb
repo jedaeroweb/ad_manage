@@ -1,0 +1,15 @@
+<% content_for :title, t('front.menu.orders') %>
+<h1 class="page-title"><%= t('front.menu.orders') %></h1>
+<% if @orders.any? %>
+  <ul class="rows panel">
+    <% @orders.each do |order| %>
+      <li>
+        <span><strong><%= order.store_good&.title %></strong><small><%= l order.created_at.to_date, format: '%Y.%m.%d' %> · <%= order.store_order_status&.title %><%= " · #{order.shipping_method} #{order.shipping_track_number}" if order.shipping_track_number.present? %></small></span>
+        <span><%= point_text(order.amount.to_i) %></span>
+      </li>
+    <% end %>
+  </ul>
+  <%= paginate @orders, views_prefix: 'admin' %>
+<% else %>
+  <p class="empty"><%= t('front.store.no_orders') %></p>
+<% end %>

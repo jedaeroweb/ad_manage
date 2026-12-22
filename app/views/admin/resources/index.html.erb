@@ -1,0 +1,69 @@
+<% model = @resource.model
+   fields = @resource.list_fields
+   toggle = @resource.toggle_column
+   manage = admin_can?(:update, @resource) || admin_can?(:delete, @resource) %>
+<article id="<%= @resource.key %>" class="admin-list">
+  <div class="admin-list-head">
+    <h2><%= model.model_name.human %> <span class="admin-list-count"><%= t(:count_unit, count: number_with_delimiter(@count)) %></span></h2>
+    <div class="admin-list-actions">
+      <% if @records.any? %>
+        <%= link_to t(:link_download_csv), admin_list_path(@resource, admin_filter_params.merge(format: :csv)), class: 'btn btn-sm btn-outline-secondary', data: { turbo: false } %>
+      <% end %>
+      <% if admin_can?(:create, @resource) %>
+        <%= link_to t(:link_new), admin_new_path(@resource, admin_filter_params(references_only: true)), class: 'btn btn-sm btn-primary' %>
+      <% end %>
+    </div>
+  </div>
+  <%= render 'search' %>
+  <div class="table-responsive admin-table-box">
+    <table class="table table-hover align-middle admin-table">
+      <thead>
+      <tr>
+        <th class="col-fit"><%= model.human_attribute_name(:id) %></th>
+        <% fields.each do |field| %>
+          <th class="<%= admin_cell_class(field) %>"><%= model.human_attribute_name(field.name) %></th>
+        <% end %>
+        <% if manage %><th class="col-manage"><%= t(:label_manage) %></th><% end %>
+      </tr>
+      </thead>
+      <tbody>
+      <% label = @resource.label_column %>
+      <% @records.each do |record| %>
+        <tr>
+          <td class="col-fit admin-id"><%= link_to record.id, admin_record_path(record, @resource) %></td>
+          <% fields.each do |field| %>
+            <td class="<%= admin_cell_class(field) %>">
+              <% if field.name == toggle && admin_can?(:update, @resource) %>
+                <%= render 'enable_switch', record: record, column: toggle %>
+              <% elsif field.name == label && record[label].present? %>
+                <%= link_to truncate(record[label].to_s, length: 50), admin_record_path(record, @resource), class: 'admin-table-title' %>
+              <% elsif field.name == 'created_at' %>
+                <%= record.created_at&.to_date %>
+              <% elsif field.type == :string || field.type == :text %>
+                <%= truncate(admin_value(record, field), length: 50) %>
+              <% else %>
+                <%= admin_value(record, field) %>
+              <% end %>
+            </td>
+          <% end %>
+          <% if manage %>
+            <td class="col-manage">
+              <% if admin_can?(:update, @resource) %>
+                <%= link_to t(:link_edit), admin_edit_path(@resource, record), class: 'btn btn-outline-secondary' %>
+              <% end %>
+              <% if admin_can?(:delete, @resource) %>
+                <%= link_to t(:link_delete), admin_record_path(record, @resource), method: :delete, data: { confirm: t(:delete_cascade_confirm) }, class: 'btn btn-outline-danger' %>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      <% if @records.empty? %>
+        <tr><td colspan="<%= fields.size + 2 %>" class="admin-table-empty"><%= t(:no_data) %></td></tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%# 모든 테이블이 같은 컨트롤러를 쓰므로 라우트 이름을 지정해야 이 목록의 주소가 만들어진다 (없으면 첫 테이블인 광고로 간다) %>
+  <%= paginate @records, views_prefix: 'admin', params: { use_route: "admin_#{@resource.key}" } %>
+</article>

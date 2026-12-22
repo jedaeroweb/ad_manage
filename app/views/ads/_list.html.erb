@@ -1,0 +1,16 @@
+<% if ads.any? %>
+  <ul class="tiles">
+    <% ads.each do |ad| %>
+      <li>
+        <%= link_to ad_path(ad), class: 'tile' do %>
+          <span class="tile-image"><% if (url = ad_image(ad)) %><%= image_tag url, alt: '', loading: 'lazy' %><% else %><%= lucide_icon(:megaphone, size: 32) %><% end %></span>
+          <strong><%= ad.title %></strong>
+          <% if viewed_ids.include?(ad.id) %><span class="tile-meta"><%= t('front.ads.received') %></span>
+          <% elsif ad.view_reward.positive? %><span class="tile-meta point-plus">+<%= point_text(ad.view_reward) %></span><% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="empty"><%= t('front.ads.empty') %></p>
+<% end %>
