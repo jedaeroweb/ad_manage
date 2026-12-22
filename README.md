@@ -107,7 +107,7 @@ bin/rails server
 | Administrator | `admin@jedaeroweb.co.kr` | `a12345` |
 | Member | `user1` | `123456` |
 
-> ⚠️ **Change the administrator password before going live.** `db:seed` creates the administrator account in production too. Sample members and ads are created only outside production.
+> ⚠️ **Change the administrator password before going live.** `db:seed` creates the administrator account in production too. Sample members and ads are created in production only in [demo mode](#demo-mode).
 
 ### Demo mode
 
@@ -119,7 +119,7 @@ In production, set it in `.env` (copy [`.env.example`](.env.example)). The `.env
 DEMO=true bin/rails server
 ```
 
-The sample accounts are used by default. Set `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN` and `DEMO_ADMIN_PASSWORD` to use others. Restart the server after changing them. `db:seed` does not create the sample member in production, so create one there first.
+The sample accounts are used by default. Set `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN` and `DEMO_ADMIN_PASSWORD` to use others. Restart the server after changing them. To load the sample members and ads in production, run `DEMO=true RAILS_ENV=production bin/rails db:seed`; it refuses if real members already exist.
 
 > ⚠️ Demo mode shows the passwords to every visitor. Do not enable it on a site with real member data.
 

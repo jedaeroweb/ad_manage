@@ -23,7 +23,10 @@ namespace :deploy do
     on roles(:web), in: :groups, limit: 3, wait: 10 do
       # Here we can do anything such as:
       within release_path do
-        execute :rake, 'tmp:clear'
+        # 없으면 development 로 실행되어 서버에 설치하지 않은 개발용 gem 을 찾다가 실패한다
+        with rails_env: fetch(:rails_env, fetch(:stage)) do
+          execute :rake, 'tmp:clear'
+        end
       end
     end
   end

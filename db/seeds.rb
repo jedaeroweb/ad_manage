@@ -4,6 +4,7 @@
 #   bin/rails db:reset   DB 를 지우고 처음부터 다시 만든다
 #
 # 운영 환경(production)에서는 기본 데이터까지만 넣고 테스트 데이터는 넣지 않는다.
+# 데모 서버라면 DEMO=true 일 때 테스트 데이터도 넣는다. 실제 회원이 있으면 섞이지 않게 넣지 않는다.
 
 # 같은 key 의 레코드가 없을 때만 만든다. 이미 있으면 고치지 않는다
 def seed(model, key, attributes = {})
@@ -19,6 +20,14 @@ end
 def translate_titles(model, titles)
   titles.each { |title, (en, ja, zh)| translate(model.find_by(title: title), :title, en: en, ja: ja, zh: zh) }
 end
+
+def print_seed_result(message)
+  puts message
+  puts "관리자 #{Admin.count} · 회원 #{User.count} · 광고 #{Ad.count} · 상품 #{StoreGood.count} · 공지 #{Notice.count}"
+end
+
+# 테스트 회원에게만 있는 device_id. 실제 회원과 구분할 때 쓴다
+TEST_DEVICE_ID = 'awegweg'
 
 # ==================== 기본 데이터 ====================
 
@@ -210,7 +219,16 @@ RequestSetting.find_each do |setting|
   translate setting, :title, ja: "#{amount}ポイント - #{amount}ウォン", zh: "#{amount}积分 - #{amount}韩元"
 end
 
-return if Rails.env.production?
+if Rails.env.production?
+  unless ENV['DEMO'].to_s.strip.casecmp?('true')
+    print_seed_result '기본 데이터를 확인했습니다. 운영 환경이라 테스트 데이터는 넣지 않았습니다 (데모 서버라면 DEMO=true 로 실행).'
+    return
+  end
+  if User.where.not(device_id: TEST_DEVICE_ID).exists?
+    print_seed_result '기본 데이터를 확인했습니다. 이미 가입한 회원이 있어 테스트 데이터는 넣지 않았습니다.'
+    return
+  end
+end
 
 # ==================== 테스트 데이터 ====================
 # 번호는 실제로 쓰이지 않는 010-0000-xxxx, IP 는 문서용 203.0.113.x 를 쓴다
@@ -249,7 +267,9 @@ end
   [9, 'user7@myserheven.co.kr', 'store_manager', 7],
   [10, 'user8@myserhevwegen.co.kr', 'cs', 8]
 ].each do |id, email, name, role_id|
-  seed Admin, { id: id }, email: email, name: name, password: 'a12345'
+  admin = seed(Admin, { id: id }, email: email, name: name, password: 'a12345')
+  next unless admin.email == email # 같은 번호를 쓰는 다른 관리자에게 권한을 주지 않는다
+
   seed RoleAdmin, { admin_id: id }, role_id: role_id
 end
 # 사용여부 확인용: 로그인이 막혀야 한다
@@ -296,7 +316,7 @@ end
   [27, 'yjkiserhseddddm', 'yjk325235im@jedaeroweb.co.kr', '김wega테스트', '86', '15800406171', 100000, 0]
 ].each do |id, username, email, nickname, nation_num, mobile_num, point, coupon|
   seed User, { id: id }, username: username, email: email, nickname: nickname, password: '123456', nation_num: nation_num,
-                         mobile_num: mobile_num, point: point, coupon: coupon, device_id: 'awegweg', service_provider: '010111'
+                         mobile_num: mobile_num, point: point, coupon: coupon, device_id: TEST_DEVICE_ID, service_provider: '010111'
 end
 
 [
@@ -625,3 +645,5 @@ translate_titles AttendanceEventPrize, {
   '14일 연속 출석' => ['14-day streak', '14日連続出席', '连续签到14天'],
   '개근상' => ['Perfect attendance', '皆勤賞', '全勤奖']
 }
+
+print_seed_result '기본 데이터와 테스트 데이터를 확인했습니다.'

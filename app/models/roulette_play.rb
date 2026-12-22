@@ -73,7 +73,11 @@ class RoulettePlay < ActiveRecord::Base
       return if setting.nil?
       return RoulettePresent.find_by(:title => CONSOLATION, :flag => true) if setting.title == CONSOLATION
 
-      presents.order(:priority => :desc).order(Arel.sql('RANDOM()')).first if setting.amount.zero?
+      return unless setting.amount.zero?
+
+      # 우선순위가 가장 높은 선물 중에서 하나를 고른다
+      list = presents.order(:priority => :desc).to_a
+      list.select { |present| present.priority == list.first.priority }.sample
     end
   end
 end
