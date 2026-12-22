@@ -1,22 +1,26 @@
-class Admins::SessionsController < Devise::SessionsController
+class Admins::SessionsController < ApplicationController
+  allow_unauthenticated_access
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_admin_session_path, alert: t('auth.rate_limited') }
   layout 'admin/login'
 
+  def new
+    @admin = Admin.new
+  end
+
   def create
-    super
-
-    #require 'ipaddr'
-    #AdminLoginLog.create!(admin_id: current_admin.id, client_ip: IPAddr.new(request.remote_ip).to_i)
-  end
-
-  def after_sign_in_path_for(_resource)
-    admin_path
-  end
-
-  def after_sign_out_path_for(_resource_or_scope)
-    if Rails.application.config.i18n.default_locale==I18n.locale
-      new_admin_session_path()
+    admin = Admin.authenticate_by(email: params.dig(:admin, :email).to_s, password: params.dig(:admin, :password).to_s)
+    if admin&.enable?
+      start_new_admin_session_for admin
+      redirect_to admin_path
     else
-      new_admin_session_path(:locale=>I18n.locale)
+      @admin = Admin.new(email: params.dig(:admin, :email))
+      flash.now[:alert] = t(admin ? 'auth.disabled' : 'auth.invalid_email')
+      render :new, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    terminate_admin_session
+    redirect_to new_admin_session_path, status: :see_other
   end
 end

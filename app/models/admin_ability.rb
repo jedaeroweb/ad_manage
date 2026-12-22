@@ -2,7 +2,7 @@ class AdminAbility
   include CanCan::Ability
 
   # 관리자 계정·권한·기록은 administrator 만 다룬다
-  ADMIN_ONLY = [Admin, AdminPicture, AdminLoginLog, AdminActionLog, Role, RoleAdmin, Operator].freeze
+  ADMIN_ONLY = [Admin, AdminPicture, AdminLoginLog, AdminActionLog, Role, RoleAdmin, AdminSession].freeze
 
   def initialize(admin)
     # 삭제 권한(:delete)이 컨트롤러의 destroy 액션에도 적용되게 한다

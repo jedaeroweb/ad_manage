@@ -7,8 +7,8 @@
       <% end %>
     </nav>
     <div class="user-nav">
-      <% if user_signed_in? %>
-        <%= link_to points_path, class: 'balance-chip', title: t('front.menu.points') do %><%= lucide_icon(:coins, size: 16) %><span data-point-balance><%= point_text(current_user.point) %></span><% end %>
+      <% if authenticated? %>
+        <%= link_to points_path, class: 'balance-chip', title: t('front.menu.points') do %><%= lucide_icon(:coins, size: 16) %><span data-point-balance><%= point_text(Current.user.point) %></span><% end %>
         <%= link_to mypage_path, class: ['mypage-link', ('active' if controller_name == 'mypages')], title: t('front.menu.mypage'), 'aria-label': t('front.menu.mypage') do %><%= lucide_icon(:user, size: 20) %><% end %>
         <%= button_to t(:logout), destroy_user_session_path, method: :delete, class: 'btn btn-link', form: { class: 'header-logout', data: { turbo: false } } %>
       <% else %>
@@ -33,7 +33,7 @@
         <% end %>
       </ul>
     <% end %>
-    <% if user_signed_in? %>
+    <% if authenticated? %>
       <%= button_to t(:logout), destroy_user_session_path, method: :delete, class: 'btn btn-outline-secondary w-100', form: { data: { turbo: false } } %>
     <% else %>
       <%= link_to t(:login), new_user_session_path, class: 'btn btn-outline-secondary w-100 mb-2' %>

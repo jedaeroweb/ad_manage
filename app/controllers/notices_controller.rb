@@ -1,6 +1,7 @@
 class NoticesController < ApplicationController
+  allow_unauthenticated_access
   def index
-    @notices = Notice.published.order(id: :desc).page(params[:page]).per(10)
+    @notices = Notice.published.includes(:translations).order(id: :desc).page(params[:page]).per(10)
   end
 
   def show

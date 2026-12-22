@@ -1,21 +1,21 @@
 Rails.application.routes.draw do
   root :to => 'home#index'
-  devise_for :admins, :controllers => { :sessions => "admins/sessions",:registrations => "admins/registrations" }, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'} do
-    get '/admins', :to => 'admins::Registrations#index'
-    get 'edit', :to => 'admins::Registrations#edit'
-    get 'login', :to => 'admins::Sessions#new'
-    get 'logout', :to=> 'admins::Sessions#destroy'
-  end
+
+  # 로드밸런서·모니터링용 상태 확인
+  get 'up' => 'rails/health#show', :as => :rails_health_check
+
+  # 관리자 로그인과 본인 정보 수정
+  get '/admins/login' => 'admins/sessions#new', :as => :new_admin_session
+  post '/admins/login' => 'admins/sessions#create', :as => :admin_session
+  delete '/admins/logout' => 'admins/sessions#destroy', :as => :destroy_admin_session
+  resource :admin_profile, :path => 'admins', :controller => 'admins/profiles', :only => [:edit, :update]
 
   # 회원
-  devise_for :users, :skip => [:sessions, :registrations]
-  devise_scope :user do
-    get '/login' => 'users/sessions#new', :as => :new_user_session
-    post '/login' => 'users/sessions#create', :as => :user_session
-    delete '/logout' => 'users/sessions#destroy', :as => :destroy_user_session
-    get '/signup' => 'users/registrations#new', :as => :new_user_registration
-    post '/signup' => 'users/registrations#create', :as => :user_registration
-  end
+  get '/login' => 'users/sessions#new', :as => :new_user_session
+  post '/login' => 'users/sessions#create', :as => :user_session
+  delete '/logout' => 'users/sessions#destroy', :as => :destroy_user_session
+  get '/signup' => 'users/registrations#new', :as => :new_user_registration
+  post '/signup' => 'users/registrations#create', :as => :user_registration
 
   resources :ads, :only => [:index, :show] do
     post :reward, :on => :member

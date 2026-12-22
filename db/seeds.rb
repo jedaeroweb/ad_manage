@@ -10,6 +10,16 @@ def seed(model, key, attributes = {})
   model.find_or_create_by!(key) { |record| record.assign_attributes(attributes) }
 end
 
+# 다국어 번역 (Translatable). 한국어는 원래 컬럼에 있으므로 다른 언어만 넣는다. 이미 있는 번역은 고치지 않는다
+def translate(record, field, en: nil, ja: nil, zh: nil)
+  record&.translate(field, **{ en: en, ja: ja, 'zh-CN': zh }.compact)
+end
+
+# { 한국어 제목 => [영어, 일본어, 중국어] } 를 model 의 title 번역으로 넣는다
+def translate_titles(model, titles)
+  titles.each { |title, (en, ja, zh)| translate(model.find_by(title: title), :title, en: en, ja: ja, zh: zh) }
+end
+
 # ==================== 기본 데이터 ====================
 
 seed Admin, { id: 1 }, email: 'admin@jedaeroweb.co.kr', name: '잠자는-사자', password: 'a12345'
@@ -154,6 +164,51 @@ end
 end
 %w[객관식 OX퀴즈 설문조사].each { |title| seed QuizType, { title: title } }
 ['앱 실행', '앱 종료', '푸시 열람', '화면 잠금해제'].each { |title| seed AppLogType, { title: title }, flag: true }
+
+# ---------- 기본 데이터 다국어 (회원 화면에 나오는 이름) ----------
+translate_titles PointType, {
+  '회원가입' => ['Sign-up', '会員登録', '注册'],
+  '회원추천' => ['Referral', '会員紹介', '推荐会员'],
+  '회원추천받음' => ['Referred by a member', '紹介で登録', '被会员推荐'],
+  '설문조사참여' => ['Survey', 'アンケート参加', '参与问卷'],
+  '게임실행' => ['Roulette play', 'ルーレット利用', '转盘游戏'],
+  '게임당첨' => ['Roulette win', 'ルーレット当選', '转盘中奖'],
+  '현금전환' => ['Cash out', '換金', '提现'],
+  '전화광고보기' => ['Ad view', '広告視聴', '观看广告'],
+  'app다운' => ['App download', 'アプリのダウンロード', '下载应用'],
+  '이메일입력' => ['Email added', 'メールアドレス登録', '填写邮箱'],
+  '주소입력' => ['Address added', '住所登録', '填写地址'],
+  '사진 수정' => ['Photo updated', '写真変更', '修改照片'],
+  '전화번호 입력' => ['Phone number added', '電話番号登録', '填写电话号码'],
+  '상품구매' => ['Store purchase', '商品購入', '购买商品'],
+  **(1..7).to_h { |n| ["설문조사#{n}", ["Survey #{n}", "アンケート#{n}", "问卷#{n}"]] }
+}
+translate_titles RequestType, {
+  '신청완료' => ['Requested', '申請済み', '已申请'],
+  '처리완료' => ['Completed', '処理完了', '已处理']
+}
+translate_titles StoreOrderStatus, {
+  '주문접수' => ['Order received', '注文受付', '已下单'],
+  '배송준비' => ['Preparing', '配送準備中', '备货中'],
+  '배송중' => ['Shipping', '配送中', '配送中'],
+  '배송완료' => ['Delivered', '配送完了', '已送达'],
+  '주문취소' => ['Cancelled', '注文キャンセル', '已取消']
+}
+translate_titles RouletteSetting, {
+  **[1000, 100, 50, 10, 5, 2].to_h { |n| ["#{n}포인트", ["#{n.to_fs(:delimited)} pts", "#{n.to_fs(:delimited)}ポイント", "#{n.to_fs(:delimited)}积分"]] },
+  '상품' => ['Prize', '賞品', '奖品'],
+  '연속꽝 보상' => ['Losing-streak bonus', '連続はずれ特典', '连续未中奖励']
+}
+translate_titles Bank, {
+  'China Mobile' => [nil, nil, '中国移动'],
+  'China Unicom' => [nil, nil, '中国联通'],
+  'China Telecom' => [nil, nil, '中国电信'],
+  '기타은행' => ['Other bank', 'その他の銀行', '其他银行']
+}
+RequestSetting.find_each do |setting|
+  amount = setting.amount.to_i
+  translate setting, :title, ja: "#{amount}ポイント - #{amount}ウォン", zh: "#{amount}积分 - #{amount}韩元"
+end
 
 return if Rails.env.production?
 
@@ -502,3 +557,71 @@ fill(UserPointCounter) do
     UserPointCounter.create!(id: user.id, **columns.to_h { |type, column| [column, sums.fetch([user.id, type], 0).abs] })
   end
 end
+
+# ---------- 테스트 데이터 다국어 ----------
+Notice.where("title LIKE ?", "%번째 공지사항입니다").find_each do |notice|
+  n = notice.title.to_i
+  translate notice, :title, en: "Notice No. #{n}", ja: "#{n}件目のお知らせです", zh: "第#{n}条公告"
+  translate notice.notice_content, :content, en: "This is notice No. #{n}.\nCheck the line break too.",
+                                             ja: "#{n}件目のお知らせの内容です。\n改行も確認してください。", zh: "这是第#{n}条公告的内容。\n也请确认换行。"
+end
+
+[
+  ['포인트는 어떻게 모으나요?', ['How do I earn points?', 'Watch ads or install apps to earn points.'],
+   ['ポイントはどうやって貯めますか？', '広告を見たりアプリをインストールするとポイントが貯まります。'], ['如何赚取积分？', '观看广告或安装应用即可获得积分。']],
+  ['현금으로 바꿀 수 있나요?', ['Can I exchange points for cash?', 'You can request a cash-out from 1,000 points.'],
+   ['現金に換えられますか？', '1,000ポイントから換金を申請できます。'], ['可以兑换成现金吗？', '满1,000积分即可申请提现。']],
+  ['비밀번호를 잊어버렸어요', ['I forgot my password', 'Please contact customer support.'],
+   ['パスワードを忘れました', 'カスタマーセンターにお問い合わせください。'], ['忘记密码了', '请联系客服中心。']],
+  ['출석체크는 언제 초기화되나요?', ['When does attendance reset?', 'It resets every day at midnight.'],
+   ['出席チェックはいつリセットされますか？', '毎日0時にリセットされます。'], ['签到什么时候重置？', '每天0点重置。']],
+  ['룰렛은 하루에 몇 번 할 수 있나요?', ['How many times a day can I spin the roulette?', 'There is no limit as long as you have points.'],
+   ['ルーレットは1日に何回できますか？', 'ポイントがあれば回数制限はありません。'], ['转盘每天可以玩几次？', '只要有积分就没有次数限制。']]
+].each do |title, en, ja, zh|
+  faq = Faq.find_by(title: title)
+  translate faq, :title, en: en[0], ja: ja[0], zh: zh[0]
+  translate faq&.faq_content, :content, en: en[1], ja: ja[1], zh: zh[1]
+end
+
+{
+  'test product' => ['Test product', 'テスト商品', '测试商品'],
+  '커피 교환권' => ['Coffee voucher', 'コーヒー引換券', '咖啡兑换券'],
+  '편의점 5천원권' => ['Convenience store 5,000 won voucher', 'コンビニ5千ウォン券', '便利店5千韩元券'],
+  '영화 관람권' => ['Movie ticket', '映画鑑賞券', '电影票'],
+  '다음 달 판매 예정 상품' => ['Coming next month', '来月発売予定の商品', '下月上架商品'],
+  '중지된 상품' => ['Discontinued product', '販売停止の商品', '已停售商品']
+}.each do |title, (en, ja, zh)|
+  good = StoreGood.find_by(title: title)
+  translate good, :title, en: en, ja: ja, zh: zh
+  translate good, :description_short, en: "#{en} - in short", ja: "#{ja}の一言説明", zh: "#{zh}简介"
+  translate good, :description, en: "#{en} - details", ja: "#{ja}の詳しい説明", zh: "#{zh}详细说明"
+end
+
+{
+  '봄맞이 할인 배너' => ['Spring sale banner', '春のセールバナー', '春季折扣横幅'],
+  '신규 가입 전화 이벤트' => ['New member call event', '新規登録電話イベント', '新会员电话活动'],
+  '주말 특가 전면광고' => ['Weekend special full-screen ad', '週末特価の全面広告', '周末特价全屏广告'],
+  '게임 앱 설치 광고' => ['Game app install ad', 'ゲームアプリのインストール広告', '游戏应用安装广告'],
+  '끝난 겨울 세일' => ['Winter sale (ended)', '終了した冬のセール', '已结束的冬季促销'],
+  '다음 달 시작하는 광고' => ['Ad starting next month', '来月開始の広告', '下月开始的广告'],
+  '검수 중인 광고' => ['Ad under review', '審査中の広告', '审核中的广告'],
+  '중지된 광고' => ['Stopped ad', '停止中の広告', '已停止的广告']
+}.each do |title, (en, ja, zh)|
+  ad = Ad.find_by(title: title)
+  translate ad, :title, en: en, ja: ja, zh: zh
+  translate ad, :description, en: "About: #{en}", ja: "#{ja}の説明", zh: "#{zh}说明"
+end
+
+translate_titles RoulettePresent, {
+  '연속꽝 보상' => ['Losing-streak bonus', '連続はずれ特典', '连续未中奖励'],
+  '커피 교환권' => ['Coffee voucher', 'コーヒー引換券', '咖啡兑换券']
+}
+translate_titles AttendanceEvent, {
+  '이번 달 출석체크' => ["This month's attendance", '今月の出席チェック', '本月签到'],
+  '지난 출석체크' => ['Past attendance', '過去の出席チェック', '以往签到']
+}
+translate_titles AttendanceEventPrize, {
+  '7일 연속 출석' => ['7-day streak', '7日連続出席', '连续签到7天'],
+  '14일 연속 출석' => ['14-day streak', '14日連続出席', '连续签到14天'],
+  '개근상' => ['Perfect attendance', '皆勤賞', '全勤奖']
+}

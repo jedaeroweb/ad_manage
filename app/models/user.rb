@@ -1,9 +1,18 @@
-class User < ActiveRecord::Base
-  devise :database_authenticatable, :registerable, :trackable, :validatable, :timeoutable, :authentication_keys => [:username]
-  #  attr_accessible :id, :username, :nickname, :email, :password, :password_confirmation, :encrypted_password, :salt, :nation_num, :mobile_num, :device_id, :point, :coupon, :service_provider, :client_version, :flag, :photo, :photo_cache, :user_point_counter_attributes, :user_referral_attributes, :user_target_address_attributes
-  # in China validates_format_of :email, :with => /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i, :message => "Invalid email"
+class User < ApplicationRecord
+  include SignInTracking
+
+  # 비밀번호는 모바일 앱과 같은 SHA1(salt) 방식으로 저장한다 (password=, valid_password?)
+  attr_reader :password
+  attr_accessor :password_confirmation, :current_password
+
+  # 이메일은 앞뒤 공백을 빼고 소문자로 저장·검색한다
+  normalizes :email, with: ->(email) { email.strip.downcase }
+
+  validates_presence_of :email
+  validates :email, uniqueness: true, format: { with: /\A[^@\s]+@[^@\s]+\z/ }, allow_blank: true, if: :will_save_change_to_email?
+  validates_presence_of :password, if: :password_required?
+  validates_length_of :password, :within => 6..128, :allow_blank => true
   validates_length_of :username, :within => 4..60, :allow_blank=>true
-  validates_length_of :password, :within => 4..255, :allow_blank=>true
   validates_uniqueness_of :username #, :nickname, :email
   validates_presence_of :username # in Chian , :nation_num, :mobile_num  :nickname, :email, :device_id, :service_provider
   validates_confirmation_of :password
@@ -17,6 +26,7 @@ class User < ActiveRecord::Base
   has_many :user_point, :class_name=>'Point', :dependent=>:destroy
   has_many :user_login_log, :dependent=>:destroy
   has_many :ad_user, :dependent=>:destroy
+  has_many :sessions, :dependent=>:delete_all
 
   mount_uploader :photo, UserUploader
 
@@ -50,27 +60,19 @@ class User < ActiveRecord::Base
   validates_length_of :email, :maximum => 100, :on => :profile
 
   # 아이디 칸에 아이디나 이메일을 넣을 수 있다
-  def self.find_for_database_authentication(conditions)
-    login = conditions[:username].to_s.strip
-    find_by(:username => login) || (find_by(:email => login.downcase) if login.include?('@'))
+  def self.find_for_authentication(login)
+    login = login.to_s.strip
+    find_by(:username => login) || (find_by(:email => login) if login.include?('@'))
   end
 
-  # 비밀번호는 bcrypt 가 아니라 앱과 같은 SHA1(salt) 방식으로 저장되어 있다
+  # 로그인. 아이디나 비밀번호가 틀리면 nil
+  def self.authenticate_by(username:, password:)
+    user = find_for_authentication(username)
+    user if user&.valid_password?(password)
+  end
+
   def valid_password?(password)
-    encrypted_password.present? && Devise.secure_compare(User.encrypt(password.to_s, salt), encrypted_password)
-  end
-
-  # 사용여부가 "중지"인 회원은 로그인할 수 없다
-  def active_for_authentication?
-    super && flag?
-  end
-
-  def inactive_message
-    flag? ? super : :disabled
-  end
-
-  def timeout_in
-    1.day
+    encrypted_password.present? && ActiveSupport::SecurityUtils.secure_compare(User.encrypt(password.to_s, salt.to_s), encrypted_password)
   end
 
   # 포인트 기록과 잔액(users.point)을 함께 바꾼다. 쓰는 포인트는 음수
@@ -104,24 +106,20 @@ class User < ActiveRecord::Base
 
   def password=(pass)
     @password=pass
-    return if pass.blank? # 로그인 화면처럼 비어 있을 때는 저장된 비밀번호를 건드리지 않는다
+    return if pass.blank? # 비어 있을 때는 저장된 비밀번호를 건드리지 않는다
 
-    self.salt = User.random_string(10)
+    self.salt = SecureRandom.alphanumeric(10)
     self.encrypted_password = User.encrypt(@password, self.salt)
   end
 
-  def self.random_string(len)
-    #generate a random password consisting of strings and digits
-    chars = ("a".."z").to_a + ("A".."Z").to_a + ("0".."9").to_a
-    newpass = ""
-    1.upto(len) { |i| newpass << chars[rand(chars.size-1)] }
-    return newpass
+  def self.encrypt(pass, salt)
+    Digest::SHA1.hexdigest(pass+salt+'sleeping-lion')
   end
 
-  protected
+  private
 
-  def self.encrypt(pass, salt)
-    require 'digest/sha1'
-    Digest::SHA1.hexdigest(pass+salt+'sleeping-lion')
+  # 새 회원이거나 비밀번호를 바꿀 때만 비밀번호가 있어야 한다
+  def password_required?
+    new_record? || !password.nil? || !password_confirmation.nil?
   end
 end

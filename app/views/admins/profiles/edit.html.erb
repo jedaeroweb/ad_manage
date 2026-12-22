@@ -1,22 +1,22 @@
 <% content_for :title, t(:admin_profile) %>
 <section id="admin-profile" class="admin-profile">
   <h2><%= t(:admin_profile) %></h2>
-  <%= form_with model: resource, scope: :admin, url: admin_registration_path, method: :put, local: true, data: { turbo: false } do |f| %>
-    <% if resource.errors.any? %>
-      <div class="alert alert-danger" role="alert"><ul class="mb-0"><% resource.errors.full_messages.uniq.each do |message| %><li><%= message %></li><% end %></ul></div>
+  <%= form_with model: @admin, scope: :admin, url: admin_profile_path, method: :put, local: true, data: { turbo: false } do |f| %>
+    <% if @admin.errors.any? %>
+      <div class="alert alert-danger" role="alert"><ul class="mb-0"><% @admin.errors.full_messages.uniq.each do |message| %><li><%= message %></li><% end %></ul></div>
     <% end %>
 
     <div class="card">
       <div class="card-body admin-profile-photo">
-        <% saved = current_admin.reload.admin_picture %>
+        <% saved = Current.admin.reload.admin_picture %>
         <% if saved&.picture.present? %>
           <%= image_tag saved.picture.medium_thumb.url, class: 'admin-profile-avatar', alt: '' %>
         <% else %>
-          <span class="admin-profile-avatar admin-avatar-initial" aria-hidden="true"><%= current_admin.name.to_s.first %></span>
+          <span class="admin-profile-avatar admin-avatar-initial" aria-hidden="true"><%= Current.admin.name.to_s.first %></span>
         <% end %>
         <div class="admin-profile-photo-body">
-          <strong><%= current_admin.name %></strong>
-          <span><%= [current_admin.role&.title, (t(:admin_last_login, time: l(current_admin.last_sign_in_at, format: '%Y.%m.%d %H:%M')) if current_admin.last_sign_in_at)].compact_blank.join(' · ') %></span>
+          <strong><%= Current.admin.name %></strong>
+          <span><%= [Current.admin.role&.title, (t(:admin_last_login, time: l(Current.admin.last_sign_in_at, format: '%Y.%m.%d %H:%M')) if Current.admin.last_sign_in_at)].compact_blank.join(' · ') %></span>
           <%= label_tag :admin_picture_file, t(:admin_photo_change), class: 'form-label' %>
           <%= file_field_tag 'admin[admin_picture_attributes][picture]', id: 'admin_picture_file', class: 'form-control', accept: 'image/png,image/jpeg,image/gif' %>
           <% if saved&.picture.present? %>
@@ -29,7 +29,7 @@
       </div>
     </div>
 
-    <% input = ->(name) { "form-control#{' is-invalid' if resource.errors[name].any?}" } %>
+    <% input = ->(name) { "form-control#{' is-invalid' if @admin.errors[name].any?}" } %>
     <div class="card">
       <h3 class="card-header"><%= t(:form_default) %></h3>
       <div class="card-body">

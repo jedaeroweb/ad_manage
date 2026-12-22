@@ -1,4 +1,6 @@
 class Ad < ActiveRecord::Base
+  include Translatable
+  translates :title, :description
   # attr_accessible :title, :ad_type_id, :sponsor_id, :agent_id, :priority, :show, :description, :memo, :flag, :display_type, :ad_memo_attributes, :ad_state_attributes, :ad_option_attributes, :ad_schedule_attributes
   validates_presence_of :title, :ad_type_id, :sponsor_id, :agent_id
   belongs_to :ad_type, :autosave=>true

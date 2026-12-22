@@ -1,4 +1,6 @@
 class RouletteSetting < ActiveRecord::Base
+  include Translatable
+  translates :title
   #  attr_accessible :id, :title, :percentage, :amount, :limit
   validates_presence_of :title, :percentage, :amount
   validates :amount, :numericality => { :only_integer => true }

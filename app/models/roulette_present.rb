@@ -1,4 +1,6 @@
 class RoulettePresent < ActiveRecord::Base
+  include Translatable
+  translates :title
   #  attr_accessible :title, :priority, :photo, :photo_cache, :flag
   validates_presence_of :title
   has_many :roulette_plays_roulette_present, :dependent=>:destroy

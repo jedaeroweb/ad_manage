@@ -1,105 +1,58 @@
 source "https://rubygems.org"
 
-# Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.1.5", ">= 7.1.5.1"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 
-# The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
+# 에셋: bootstrap gem 의 SCSS 를 쓰므로 sprockets 를 유지한다
 gem "sprockets-rails"
+gem "dartsass-sprockets"
+gem "bootstrap", "~> 5.3.1"
 
-# Use sqlite3 as the database for Active Record
-gem "sqlite3", ">= 1.4"
-
-# Use the Puma web server [https://github.com/puma/puma]
+gem "sqlite3", ">= 2.1"
 gem "puma", ">= 5.0"
-
-# Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
-
-# Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
 gem "turbo-rails"
+gem "stimulus-rails"
 
-# Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
-# gem "stimulus-rails"
+# has_secure_password (관리자 비밀번호)
+gem "bcrypt", "~> 3.1.7"
 
-# Build JSON APIs with ease [https://github.com/rails/jbuilder]
-gem "jbuilder"
+# Ruby 3.4 부터 기본 gem 에서 빠졌다 (관리자 CSV 내보내기)
+gem "csv"
 
-# Use Redis adapter to run Action Cable in production
-# gem "redis", ">= 4.0.1"
-
-# Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
-# gem "kredis"
-
-# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
-
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
-
-# Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-gem 'bootstrap', '~> 5.3.1'
-gem 'devise'
-gem 'cancancan'
-gem 'kaminari'
-gem 'carrierwave', '~> 2.0'
-gem 'rmagick'
-gem 'sitemap_generator'
-gem 'meta-tags'
-gem 'gretel'
-gem "json", "~> 2.7"
-gem 'nokogiri', '>= 1.18.9'
-gem 'impressionist'
-gem 'acts-as-taggable-on'
-gem 'acts_as_commentable_with_threading'
-gem 'acts_as_votable'
-gem 'globalize'
 
-gem 'sassc-rails'
-
-gem 'fastercsv'
-gem 'groupdate'
-gem 'awesome_nested_set'
-
-# Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "cancancan"
+gem "kaminari"
+gem "carrierwave", "~> 3.1"
+# CarrierWave 가 ImageMagick 보안 정책을 먼저 걸고 불러온다 (include CarrierWave::RMagick)
+gem "rmagick", require: false
 
 group :development, :test do
-  # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem "debug", platforms: %i[ mri windows ]
+  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 end
 
 group :development do
-  # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 
-  # Add speed badges [https://github.com/MiniProfiler/rack-mini-profiler]
-  # gem "rack-mini-profiler"
-
-  # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
-  # gem "spring"
-
   # Capistrano
-  gem 'capistrano'
-  gem 'capistrano-rbenv'
-  gem 'capistrano-bundler'
-  gem 'capistrano-passenger'
-  gem 'capistrano-rails'
+  gem "capistrano"
+  gem "capistrano-rbenv"
+  gem "capistrano-bundler"
+  gem "capistrano-passenger"
+  gem "capistrano-rails"
 end
 
 group :test do
-  # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
 end
 
 group :production do
-  gem 'asset_sync'
-  gem 'fog-azure-rm', git: 'https://github.com/sleepinglion/fog-azure-rm'
-  gem 'mysql2'
-  gem "redis", "~> 5.0" # Redis client for Ruby
-  gem "redis-actionpack", "~> 5.3" # Redis session store for ActionPack
-  gem 'dotenv-rails'
-  gem 'recaptcha', :require => 'recaptcha/rails'
-  gem 'rails-letsencrypt'
+  gem "asset_sync"
+  gem "fog-azure-rm", git: "https://github.com/sleepinglion/fog-azure-rm"
+  gem "mysql2"
+  gem "redis", "~> 5.0"
+  gem "redis-actionpack", "~> 5.3" # Redis 세션 저장소
+  gem "dotenv-rails"
 end

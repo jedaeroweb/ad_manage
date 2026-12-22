@@ -1,4 +1,6 @@
 class PointType < ActiveRecord::Base
+  include Translatable
+  translates :title
   # 코드에서 쓰는 유형 번호 (db/seeds.rb)
   SIGN_UP = 1
   GAME_PLAY = 5

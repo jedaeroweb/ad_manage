@@ -21,7 +21,7 @@ class RoulettePlay < ActiveRecord::Base
 
     # 룰렛 판의 칸. nil 은 꽝. 줄 선물이 없으면 상품 칸은 뺀다
     def slots
-      settings = RouletteSetting.where(:flag => true).where('percentage > 0').order(:id).to_a
+      settings = RouletteSetting.where(:flag => true).where('percentage > 0').includes(:translations).order(:id).to_a
       settings.reject! { |setting| setting.amount.zero? } if presents.none?
       settings + [nil]
     end
