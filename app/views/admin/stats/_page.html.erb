@@ -1,0 +1,79 @@
+<%# 통계 화면 공통 틀: 목록 화면(admin/resources/index)과 같은 머리줄·여닫는 검색·표.
+    title: 제목, url: 검색을 보낼 주소, columns: [[열 이름(링크 가능), 집계 컬럼], ...], excel: 엑셀 버튼 여부
+    블록에는 화면마다 다른 검색 조건을 넣는다 %>
+<% applied = stats_applied_count %>
+<article class="admin-list">
+  <div class="admin-list-head">
+    <h2><%= title %></h2>
+    <div class="admin-list-actions">
+      <% if excel && @stats.any? %>
+        <%= link_to t(:link_download_excel), admin_stats_path(format: :xls, params: stats_search_params), class: 'btn btn-sm btn-outline-secondary', data: { turbo: false } %>
+      <% end %>
+    </div>
+  </div>
+  <details class="admin-search"<%= ' open' if applied.positive? %>>
+    <summary class="admin-search-summary">
+      <span class="admin-search-title"><%= lucide_icon(:search, size: 18) %><%= t(:search) %></span>
+      <% if applied.positive? %><span class="badge rounded-pill text-bg-primary"><%= t(:search_applied, count: applied) %></span><% end %>
+      <span class="admin-search-caret" aria-hidden="true"></span>
+    </summary>
+    <%= form_with url: url, method: :get, class: 'card', data: { controller: 'date-period' } do %>
+      <%= hidden_field_tag :type, params[:type], id: nil if params[:type].present? %>
+      <%= hidden_field_tag :ad_type_id, params[:ad_type_id], id: nil if params[:ad_type_id].present? %>
+      <div class="card-body">
+        <div class="row g-2 align-items-end">
+          <%= yield %>
+          <div class="col-6 col-md-3 col-xl-2">
+            <%= label_tag :period, t(:label_period), class: 'form-label' %>
+            <%= select_tag :period, options_for_select([[t(:period_daily), 'day'], [t(:period_weekly), 'week'], [t(:period_monthly), 'month']], params[:period]), class: 'form-select form-select-sm' %>
+          </div>
+          <div class="col-12 col-md-6 col-xl-4">
+            <%= label_tag :start_date, t(:label_period_search), class: 'form-label' %>
+            <div class="input-group input-group-sm">
+              <%= date_field_tag :start_date, @start_date, class: 'form-control', data: { date_period_target: 'start' } %>
+              <span class="input-group-text">~</span>
+              <%= date_field_tag :end_date, @end_date, class: 'form-control', 'aria-label': t(:end_date), data: { date_period_target: 'end' } %>
+            </div>
+          </div>
+          <div class="col-auto">
+            <div class="btn-group btn-group-sm" role="group" aria-label="<%= t(:label_period_search) %>">
+              <% { period_today: 0, period_week: 7, period_month: 30, period_month3: 90, period_month6: 180, period_all: 'all' }.each do |label, days| %>
+                <button type="button" class="btn btn-outline-secondary" value="<%= days %>" data-action="date-period#select"><%= t(label) %></button>
+              <% end %>
+            </div>
+          </div>
+          <div class="col-auto">
+            <%= submit_tag t(:search), name: nil, class: 'btn btn-sm btn-success' %>
+            <%= link_to t(:search_reset), url_for(type: params[:type].presence), class: 'btn btn-sm btn-outline-secondary' if applied.positive? %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </details>
+  <div class="table-responsive admin-table-box">
+    <table class="table table-hover align-middle admin-table">
+      <thead>
+      <tr>
+        <th class="col-fit"><%= t(:label_period) %></th>
+        <% columns.each do |label, _| %>
+          <th class="text-end"><%= label %></th>
+        <% end %>
+      </tr>
+      </thead>
+      <tbody>
+      <% @stats.each do |stat| %>
+        <tr>
+          <td class="col-fit"><%= stat.period %><%= period_format(params[:period]) %></td>
+          <% columns.each do |_, column| %>
+            <td class="text-end"><%= number_with_delimiter(stat[column].to_i) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+      <% if @stats.empty? %>
+        <tr><td colspan="<%= columns.size + 1 %>" class="admin-table-empty"><%= t(:no_data) %></td></tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+  <%= paginate @stats, views_prefix: 'admin' %>
+</article>

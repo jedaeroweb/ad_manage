@@ -1,0 +1,9 @@
+<%# 광고가 많으면 목록 화면의 참조 검색처럼 번호로 찾는다 %>
+<div class="col-12 col-md-6 col-xl-3">
+  <%= label_tag :ad_id, t(:ad), class: 'form-label' %>
+  <% if @ad_options.size > AdminResource::OPTION_LIMIT %>
+    <%= number_field_tag :ad_id, Array(params[:ad_id]).first, min: 1, class: 'form-control form-control-sm', placeholder: 'ID' %>
+  <% else %>
+    <%= select_tag :ad_id, options_for_select(@ad_options.map { |ad| [admin_reference_label(ad), ad.id.to_s] }, Array(params[:ad_id]).first), include_blank: t(:all), class: 'form-select form-select-sm' %>
+  <% end %>
+</div>

@@ -31,6 +31,19 @@ namespace :deploy do
     end
   end
 
+  # 배포가 끝날 때마다 실행되고, cap production deploy:refresh_sitemap 으로 따로 실행할 수도 있다
+  desc 'Refresh sitemap'
+  task :refresh_sitemap do
+    on roles(:app), in: :sequence, wait: 1 do
+      within release_path do
+        with rails_env: fetch(:rails_env, fetch(:stage)) do
+          execute :rake, 'sitemap:refresh'
+        end
+      end
+    end
+  end
+
+  after :finishing, 'deploy:refresh_sitemap'
   after :finishing, 'deploy:cleanup'
 end
 

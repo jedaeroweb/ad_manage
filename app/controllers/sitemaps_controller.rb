@@ -1,15 +1,6 @@
-# 검색엔진용 /robots.txt 와 /sitemap.xml, 애드센스용 /ads.txt
+# 검색엔진용 /robots.txt, 애드센스용 /ads.txt. 사이트맵은 config/sitemap.rb 에서 만든다
 class SitemapsController < ApplicationController
   allow_unauthenticated_access
-  PATHS = %w[/ /ads /roulette /store_goods /attendance /notices /faqs].freeze
-  LIMIT = 3000 # 종류마다. 언어 네 개를 곱해도 사이트맵 한도(5만 개)를 넘지 않는다
-
-  def show
-    records = [Ad.live, StoreGood.on_sale, Notice.published]
-    @entries = PATHS.map { |path| [path, nil] } +
-               records.flat_map { |scope| scope.order(id: :desc).limit(LIMIT).map { |record| [polymorphic_path(record), record.updated_at] } }
-    render formats: :xml, layout: false
-  end
 
   def robots
     render plain: "User-agent: *\nAllow: /\n\nSitemap: #{helpers.site_url('/sitemap.xml')}\n"

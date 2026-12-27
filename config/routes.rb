@@ -7,7 +7,8 @@ Rails.application.routes.draw do
   # 검색엔진용
   get '/robots.txt' => 'sitemaps#robots', :format => false
   get '/ads.txt' => 'sitemaps#ads', :format => false
-  get '/sitemap.xml' => 'sitemaps#show', :format => false, :as => :sitemap
+  # /sitemap.xml 은 배포할 때 만드는 public 의 파일이다 (config/sitemap.rb). 예전 주소로 와도 찾게 한다
+  get '/sitemap.xml.gz' => redirect('/sitemap.xml'), :format => false
 
   # 관리자 로그인과 본인 정보 수정
   get '/admins/login' => 'admins/sessions#new', :as => :new_admin_session

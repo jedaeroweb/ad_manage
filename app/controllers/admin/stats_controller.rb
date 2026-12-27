@@ -246,6 +246,7 @@ class Admin::StatsController < Admin::AdminController
   
   def app_and_banner
     ad_type_id=stat_ad_type_id
+    @ad_options=Ad.where(:ad_type_id=>ad_type_id).order(:id).limit(AdminResource::OPTION_LIMIT+1)
     unless params[:ad_id].blank?
       @ads=Ad.select('id,title').where(:ad_type_id=>ad_type_id).where(:id=>params[:ad_id]).page(0).per(6)
     else

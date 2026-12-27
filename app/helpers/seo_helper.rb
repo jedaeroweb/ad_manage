@@ -1,4 +1,4 @@
-# 검색엔진과 공유 미리보기에 쓰는 정보 (layouts/_seo, sitemaps)
+# 검색엔진과 공유 미리보기에 쓰는 정보 (layouts/_seo, config/sitemap.rb)
 module SeoHelper
   # 로그인·회원 전용 화면. 검색 결과에 나오지 않게 한다
   NOINDEX_CONTROLLERS = %w[users/sessions users/registrations password_resets mypages points cash_requests store_orders].freeze
@@ -36,10 +36,14 @@ module SeoHelper
     "#{base}#{path}"
   end
 
-  # 언어별 주소. 한국어는 locale 을 붙이지 않은 주소가 대표다
-  def localized_url(path, locale, page = nil)
+  # 언어별 경로. 한국어는 locale 을 붙이지 않은 주소가 대표다. 사이트맵과 canonical 이 같은 주소를 쓴다
+  def self.localized_path(path, locale, page = nil)
     query = { locale: (locale.to_s unless locale.to_s == I18n.default_locale.to_s), page: (page if page.to_i > 1) }.compact
-    site_url(path) + (query.any? ? "?#{query.to_query}" : '')
+    path + (query.any? ? "?#{query.to_query}" : '')
+  end
+
+  def localized_url(path, locale, page = nil)
+    site_url(SeoHelper.localized_path(path, locale, page))
   end
 
   def seo_json_ld

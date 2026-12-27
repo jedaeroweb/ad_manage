@@ -4,13 +4,13 @@ import { Controller } from "@hotwired/stimulus"
 // 버튼 값은 오늘부터 며칠 전부터인지이고, "all"/"false" 는 기간 조건을 비운다
 //
 //   <form data-controller="date-period">
-//     <input type="radio" value="7" data-action="date-period#select">
+//     <button type="button" value="7" data-action="date-period#select">
 //     <input type="date" data-date-period-target="start"> <input type="date" data-date-period-target="end">
 export default class extends Controller {
   static targets = ["start", "end"]
 
   select(event) {
-    const days = event.target.value
+    const days = event.currentTarget.value
     if (days === "all" || days === "false") {
       this.fill("", "")
       return

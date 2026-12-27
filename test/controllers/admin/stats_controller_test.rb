@@ -155,6 +155,22 @@ class Admin::StatsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test '검색 창은 닫혀 있다가 조건을 걸어 찾으면 열린다' do
+    %w[user market banner app receive receive_and_call].each do |type|
+      get '/admin/stats', params: { type: type, period: 'day' }
+      assert_select 'details.admin-search', 1, type
+      assert_select 'details.admin-search[open]', 0, type
+    end
+    get '/admin/stats', params: { type: 'user', member_type: '1', start_date: '2026-02-01', end_date: '2026-03-31' }
+    assert_select 'details.admin-search[open] .badge', '조건 2개 적용'
+    assert_select "details a[href='/admin/stats?type=user']"
+    ad = create_ad('검색', 1)
+    get "/admin/stats/#{ad.id}"
+    assert_select 'details.admin-search:not([open])', 1
+    get '/admin/stats', params: { type: 'banner', ad_id: ad.id }
+    assert_select 'details.admin-search[open] select[name=ad_id] option[selected]', '검색'
+  end
+
   private
 
   def counts

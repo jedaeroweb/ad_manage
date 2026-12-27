@@ -57,17 +57,30 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_equal ['WebSite', '제대로광고', 'http://www.example.com/'], data.values_at('@type', 'name', 'url')
   end
 
-  test 'robots.txt 와 sitemap.xml' do
+  test 'robots.txt 가 사이트맵을 알려 주고 예전 .gz 주소도 이어진다' do
     get '/robots.txt'
     assert_equal 'text/plain', response.media_type
     assert_includes response.body, 'Sitemap: http://www.example.com/sitemap.xml'
 
-    get '/sitemap.xml'
-    assert_equal 'application/xml', response.media_type
-    locs = Nokogiri::XML(response.body, &:strict).remove_namespaces!.css('loc').map(&:text)
+    get '/sitemap.xml.gz'
+    assert_redirected_to 'http://www.example.com/sitemap.xml'
+  end
+
+  test 'config/sitemap.rb 가 공개된 화면만 언어별로 담는다' do
+    ENV['APP_HOST'] = 'www.example.com'
+    xml = generate_sitemap
+    urls = Nokogiri::XML(xml, &:strict).remove_namespaces!.css('url')
+    locs = urls.map { |url| url.at_css('loc').text }
     assert_equal (PUBLIC_PATHS.size + 1) * 4, locs.size
-    assert_includes locs, "http://www.example.com/notices/#{@notice.id}?locale=ja"
-    assert_not_includes locs, "http://www.example.com/notices/#{@hidden.id}"
+    assert_includes locs, "https://www.example.com/notices/#{@notice.id}?locale=ja"
+    assert_not_includes locs, "https://www.example.com/notices/#{@hidden.id}"
+
+    # 화면의 canonical·hreflang 과 같은 주소여야 한다
+    get '/notices', params: { locale: 'en' }
+    url = urls.find { |node| node.at_css('loc').text == css_select('link[rel=canonical]').first['href'] }
+    assert_equal css_select('link[rel=alternate][hreflang]').to_h { |link| [link['hreflang'], link['href']] },
+                 url.css('link').to_h { |link| [link['hreflang'], link['href']] }
+    assert_nil url.at_css('lastmod')
   end
 
   test '모든 레이아웃의 아이콘 파일이 있다' do
@@ -77,5 +90,20 @@ class SeoTest < ActionDispatch::IntegrationTest
       assert_equal 3, icons.size
       icons.each { |href| assert Rails.public_path.join(href[1..].split('?').first).size.positive?, href }
     end
+  end
+
+  private
+
+  # public 의 파일을 건드리지 않게 임시 폴더에 만든다
+  def generate_sitemap
+    Dir.mktmpdir do |dir|
+      SitemapGenerator::Sitemap.reset!
+      SitemapGenerator::Sitemap.public_path = dir
+      SitemapGenerator.verbose = false
+      load Rails.root.join('config/sitemap.rb')
+      File.read(File.join(dir, 'sitemap.xml'))
+    end
+  ensure
+    SitemapGenerator::Sitemap.reset!
   end
 end

@@ -28,6 +28,9 @@ gem "carrierwave", "~> 3.1"
 # CarrierWave 가 ImageMagick 보안 정책을 먼저 걸고 불러온다 (include CarrierWave::RMagick)
 gem "rmagick", require: false
 
+# 사이트맵 (config/sitemap.rb). 배포할 때 public/sitemap.xml 을 만든다
+gem "sitemap_generator"
+
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 end

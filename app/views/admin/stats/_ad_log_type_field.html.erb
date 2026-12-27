@@ -1,0 +1,4 @@
+<div class="col-6 col-md-3 col-xl-2">
+  <%= label_tag :ad_log_type_id, t(:label_ad_log_type_id), class: 'form-label' %>
+  <%= select_tag :ad_log_type_id, options_for_select(ids.map { |id| [t("option_ad_log_type#{id}"), id] }, params[:ad_log_type_id].to_i), include_blank: (t(:all) if all), class: 'form-select form-select-sm' %>
+</div>
